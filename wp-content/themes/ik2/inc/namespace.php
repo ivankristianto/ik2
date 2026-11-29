@@ -17,6 +17,7 @@ defined( 'ABSPATH' ) || exit;
 function bootstrap(): void {
 	Setup\bootstrap();
 	Assets\bootstrap();
+	ColorScheme\bootstrap();
 	Patterns\bootstrap();
 	Blocks\bootstrap();
 	BlockStyles\bootstrap();
