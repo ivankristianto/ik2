@@ -4,6 +4,8 @@
 	const KEY = 'ik2-theme';
 	const root = document.documentElement;
 	const systemDark = window.matchMedia( '(prefers-color-scheme: dark)' );
+	// Printed just before this script; it decides the canvas colour until the CSS arrives.
+	const meta = document.querySelector( 'meta[name="color-scheme"]' );
 
 	const systemTheme = () => ( systemDark.matches ? 'dark' : 'light' );
 	const current = () => root.dataset.theme || systemTheme();
@@ -41,6 +43,9 @@
 			root.dataset.theme = pin;
 		} else {
 			delete root.dataset.theme;
+		}
+		if ( meta ) {
+			meta.content = pin || 'light dark';
 		}
 		sync();
 	}
