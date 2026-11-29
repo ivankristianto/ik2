@@ -28,12 +28,16 @@ $resume-date-col: 11rem;
 	margin: 0 0 $space-7;
 }
 
+// The hero is a dark band in both themes. Its quieter text is mixed from the
+// band pair, so it holds in light and dark.
+$band-muted: color-mix(in oklch, #{$color-band-text} 72%, #{$color-band});
+
 .ik-resume__card {
-	background: $color-ink;
-	color: $color-paper;
+	background: $color-band;
+	color: $color-band-text;
 	padding: $space-7 $space-5 $space-8;
 
-	// Break out of the root-padding gutter so the ink band reaches the chrome
+	// Break out of the root-padding gutter so the band reaches the chrome
 	// edge (full-bleed on small screens, capped at the 80rem (1280px) container wide).
 	margin-inline:
 		calc(-1 * var(--wp--style--root--padding-left, #{$space-5}))
@@ -52,7 +56,7 @@ $resume-date-col: 11rem;
 	margin: 0 0 $space-7;
 	font-family: $font-mono;
 	font-size: $size-x-small;
-	color: $color-rule;
+	color: $band-muted;
 	letter-spacing: $tracking-wider;
 	text-transform: uppercase;
 }
@@ -66,11 +70,12 @@ $resume-date-col: 11rem;
 }
 
 .ik-resume__eyebrow-sep {
-	color: $color-rule;
+	color: $band-muted;
 }
 
+// The Bookcloth dot carries the accent; the word stays band text, which reads in both themes.
 .ik-resume__eyebrow-status {
-	color: $color-signal-soft;
+	color: $color-band-text;
 	font-weight: $weight-semibold;
 
 	&::before {
@@ -104,7 +109,7 @@ $resume-date-col: 11rem;
 	font-size: $size-xxx-large;
 	line-height: $leading-compact;
 	letter-spacing: $tracking-tightest;
-	color: $color-paper;
+	color: $color-band-text;
 	margin: 0;
 	text-wrap: balance;
 }
@@ -114,7 +119,7 @@ $resume-date-col: 11rem;
 
 	@media (min-width: 56.3125em) {
 		padding-left: $space-6;
-		border-left: 1px solid color-mix(in srgb, #{$color-paper} 18%, transparent);
+		border-left: 1px solid color-mix(in srgb, #{$color-band-text} 18%, transparent);
 		align-self: stretch;
 		display: flex;
 		flex-direction: column;
@@ -127,7 +132,7 @@ $resume-date-col: 11rem;
 	font-size: $size-base;
 	font-weight: $weight-bold;
 	line-height: $leading-snug;
-	color: $color-paper;
+	color: $color-band-text;
 	letter-spacing: $tracking-tight;
 
 	span {
@@ -135,7 +140,7 @@ $resume-date-col: 11rem;
 		margin-top: $space-2;
 		font-size: $size-small;
 		font-weight: $weight-medium;
-		color: $color-rule;
+		color: $band-muted;
 		letter-spacing: $tracking-normal;
 	}
 }
@@ -144,7 +149,7 @@ $resume-date-col: 11rem;
 	margin: $space-4 0 0;
 	font-family: $font-mono;
 	font-size: $size-x-small;
-	color: $color-rule;
+	color: $band-muted;
 	letter-spacing: $tracking-wide;
 }
 

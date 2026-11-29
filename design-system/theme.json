@@ -131,6 +131,8 @@
 					"note": "oklch(92% 0.03 345)",
 					"talk": "oklch(92% 0.03 25)"
 				},
+				"band": "oklch(22.9% 0.004 128.7)",
+				"bandText": "oklch(99.1% 0.003 106.4)",
 				"scrim": "color-mix(in srgb, var(--wp--preset--color--ink) 30%, transparent)",
 				"syntax": {
 					"comment": "var(--wp--preset--color--graphite)",
@@ -182,6 +184,8 @@
 						"note": "oklch(34.8% 0.030 345)",
 						"talk": "oklch(34.8% 0.030 25)"
 					},
+					"band": "oklch(14.5% 0.010 70)",
+					"bandText": "oklch(91.5% 0.016 85)",
 					"syntax": {
 						"string": "oklch(75.6% 0.087 65.6)"
 					},

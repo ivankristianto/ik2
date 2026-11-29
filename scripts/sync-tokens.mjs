@@ -129,7 +129,7 @@ function schemeProblems( theme ) {
 			problems.push( `scheme.dark.categoryWash.${ wash } is missing` );
 		}
 	}
-	for ( const key of [ 'syntax.string', 'scrim', 'shadow.sm', 'shadow.md' ] ) {
+	for ( const key of [ 'band', 'bandText', 'syntax.string', 'scrim', 'shadow.sm', 'shadow.md' ] ) {
 		if ( ! key.split( '.' ).reduce( ( node, k ) => node?.[ k ], scheme.dark ) ) {
 			problems.push( `scheme.dark.${ key } is missing` );
 		}
