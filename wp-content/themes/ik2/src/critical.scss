@@ -1,10 +1,11 @@
 // Critical CSS — inlined into <head> on every page (inc/assets.php).
 // The site chrome that the first paint always needs: reset, base typography,
 // section/layout scaffolding, skip link, wordmark, header navigation, footer,
-// the prefers-contrast token overrides, and the cross-document view transition
-// opt-in.
+// the light and dark colour mapping, the prefers-contrast token overrides, and
+// the cross-document view transition opt-in.
 // Everything else loads on demand (block styles) or per template (sections).
 
+@use 'styles/color-scheme';
 @use 'styles/reset';
 @use 'styles/contrast';
 @use 'styles/typography';
@@ -12,5 +13,6 @@
 @use 'styles/skiplink';
 @use 'styles/wordmark';
 @use 'styles/header';
+@use 'styles/theme-switch';
 @use 'styles/footer';
 @use 'styles/view-transitions';

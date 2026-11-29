@@ -1,0 +1,79 @@
+// Light and dark (Lamplight) colours for the front end. Values live in theme.json
+// settings.custom.scheme; this file only points the preset variables at them.
+// The palette stays hex for the editor, whose contrast checker can't read oklch().
+
+// Quoted, or Sass reads "red" as a colour.
+$palette: "paper", "surface", "soft-paper", "ink", "graphite", "dust", "line", "rule", "signal", "signal-deep", "signal-soft", "code-paper", "build-green", "amber", "red";
+$washes: "wordpress", "ai", "performance", "web-apis", "tooling", "guide", "note", "talk";
+
+@mixin palette($scheme) {
+
+	@each $slug in $palette {
+		--wp--preset--color--#{$slug}: var(--wp--custom--scheme--#{$scheme}--#{$slug});
+	}
+}
+
+// Redeclared on :root itself because var() resolves where it is declared:
+// the scrim mixes Ink, which turns cream in dark.
+@mixin dark {
+	color-scheme: dark;
+
+	@include palette(dark);
+
+	@each $wash in $washes {
+		--wp--custom--color--category-wash--#{$wash}: var(--wp--custom--scheme--dark--category-wash--#{$wash});
+	}
+	--wp--custom--color--band: var(--wp--custom--scheme--dark--band);
+	--wp--custom--color--band-text: var(--wp--custom--scheme--dark--band-text);
+	--wp--custom--color--band-muted: var(--wp--custom--scheme--dark--band-muted);
+	--wp--custom--color--band-accent: var(--wp--custom--scheme--dark--band-accent);
+	--wp--custom--color--syntax--string: var(--wp--custom--scheme--dark--syntax--string);
+	--wp--custom--color--scrim: var(--wp--custom--scheme--dark--scrim);
+	--wp--preset--shadow--sm: var(--wp--custom--scheme--dark--shadow--sm);
+	--wp--preset--shadow--md: var(--wp--custom--scheme--dark--shadow--md);
+}
+
+// Browsers without oklch() (before 2023) keep WordPress's hex palette, light only.
+:root {
+	color-scheme: light;
+}
+
+@supports (color: oklch(0% 0 0)) {
+
+	:root {
+		color-scheme: light dark;
+
+		@include palette(light);
+	}
+
+	// The editor canvas gets this file through add_editor_style() and stays light,
+	// like the editor's own swatches and contrast checks.
+	:root[data-theme="light"],
+	:root.block-editor-iframe__html {
+		color-scheme: light;
+	}
+
+	// Screen only, so a reader in dark mode still prints ink on paper.
+	@media screen and (prefers-color-scheme: dark) {
+
+		:root:not([data-theme="light"], .block-editor-iframe__html) {
+
+			@include dark;
+		}
+	}
+
+	@media screen {
+
+		:root[data-theme="dark"] {
+
+			@include dark;
+		}
+	}
+
+	@media print {
+
+		:root {
+			color-scheme: light;
+		}
+	}
+}

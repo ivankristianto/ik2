@@ -28,12 +28,13 @@ $resume-date-col: 11rem;
 	margin: 0 0 $space-7;
 }
 
+// A dark band in both themes: the band tokens in theme.json.
 .ik-resume__card {
-	background: $color-ink;
-	color: $color-paper;
+	background: $color-band;
+	color: $color-band-text;
 	padding: $space-7 $space-5 $space-8;
 
-	// Break out of the root-padding gutter so the ink band reaches the chrome
+	// Break out of the root-padding gutter so the band reaches the chrome
 	// edge (full-bleed on small screens, capped at the 80rem (1280px) container wide).
 	margin-inline:
 		calc(-1 * var(--wp--style--root--padding-left, #{$space-5}))
@@ -52,7 +53,7 @@ $resume-date-col: 11rem;
 	margin: 0 0 $space-7;
 	font-family: $font-mono;
 	font-size: $size-x-small;
-	color: $color-rule;
+	color: $color-band-muted;
 	letter-spacing: $tracking-wider;
 	text-transform: uppercase;
 }
@@ -66,11 +67,11 @@ $resume-date-col: 11rem;
 }
 
 .ik-resume__eyebrow-sep {
-	color: $color-rule;
+	color: $color-band-muted;
 }
 
 .ik-resume__eyebrow-status {
-	color: $color-signal-soft;
+	color: $color-band-accent;
 	font-weight: $weight-semibold;
 
 	&::before {
@@ -104,7 +105,7 @@ $resume-date-col: 11rem;
 	font-size: $size-xxx-large;
 	line-height: $leading-compact;
 	letter-spacing: $tracking-tightest;
-	color: $color-paper;
+	color: $color-band-text;
 	margin: 0;
 	text-wrap: balance;
 }
@@ -114,7 +115,7 @@ $resume-date-col: 11rem;
 
 	@media (min-width: 56.3125em) {
 		padding-left: $space-6;
-		border-left: 1px solid color-mix(in srgb, #{$color-paper} 18%, transparent);
+		border-left: 1px solid color-mix(in srgb, #{$color-band-text} 18%, transparent);
 		align-self: stretch;
 		display: flex;
 		flex-direction: column;
@@ -127,7 +128,7 @@ $resume-date-col: 11rem;
 	font-size: $size-base;
 	font-weight: $weight-bold;
 	line-height: $leading-snug;
-	color: $color-paper;
+	color: $color-band-text;
 	letter-spacing: $tracking-tight;
 
 	span {
@@ -135,7 +136,7 @@ $resume-date-col: 11rem;
 		margin-top: $space-2;
 		font-size: $size-small;
 		font-weight: $weight-medium;
-		color: $color-rule;
+		color: $color-band-muted;
 		letter-spacing: $tracking-normal;
 	}
 }
@@ -144,7 +145,7 @@ $resume-date-col: 11rem;
 	margin: $space-4 0 0;
 	font-family: $font-mono;
 	font-size: $size-x-small;
-	color: $color-rule;
+	color: $color-band-muted;
 	letter-spacing: $tracking-wide;
 }
 
@@ -342,7 +343,7 @@ $resume-date-col: 11rem;
 }
 
 .ik-resume__exp-arrow {
-	color: $color-rule;
+	color: $color-dust;
 	font-weight: $weight-medium;
 	font-size: $size-x-small;
 }

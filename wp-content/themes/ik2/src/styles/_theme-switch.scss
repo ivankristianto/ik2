@@ -1,0 +1,54 @@
+@use 'tokens' as *;
+@use 'corner' as *;
+@use 'visually-hidden' as *;
+
+// The header's light/dark switch. Hidden until assets/js/theme-switch.js marks
+// the root, because without script it can't do anything.
+.ik-theme-switch {
+	display: none;
+	align-items: center;
+	justify-content: center;
+	min-width: 44px;
+	min-height: 44px;
+	padding: $space-2;
+	background: $color-surface;
+	border: 1px solid $color-line;
+
+	@include squircle($radius-md, $corner-radius-md);
+	color: $color-graphite;
+	transition: border-color $transition-base, color $transition-base, background-color $transition-base;
+
+	&:hover {
+		border-color: $color-rule;
+		color: $color-ink;
+	}
+
+	&[aria-pressed="true"] {
+		color: $color-signal;
+
+		.ik-theme-switch__icon {
+			fill: currentcolor;
+		}
+	}
+}
+
+// Only where the dark palette can render (see _color-scheme.scss).
+@supports (color: oklch(0% 0 0)) {
+
+	:root[data-theme-switch] .ik-theme-switch {
+		display: inline-flex;
+	}
+}
+
+.ik-theme-switch__label {
+
+	@include visually-hidden;
+}
+
+// Keeps the menu button at the right edge, like the Resume CTA.
+@media (max-width: 48em) {
+
+	.ik-theme-switch {
+		order: -1;
+	}
+}

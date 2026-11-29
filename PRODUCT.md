@@ -78,7 +78,7 @@ What this site explicitly is not, and what we will not build it toward:
 4. **System fonts only.** No webfont download. The site loads instantly. The brand identity comes from type contrast (sans vs mono) and spacing, not from a $200 license.
 5. **Mono is the engineering signal.** Dates, tags, metadata, eyebrows, code: all mono. Eyebrows are lowercase with no `//` prefix. The mono/sans contrast is the visual personality of the site.
 6. **Article column 960px.** On desktop the article body runs at 20px so a line holds about 90 characters. Long paragraphs stop reading like a wall, and the measure still keeps the eye on track.
-7. **Light only, on drafting white.** Drafting white `#FCFCFA` is the page; pure white Surface `#FFFFFF` is reserved for cards. Not cream: warm off-white is the most common AI-generated ground, so the page stays neutral. There is no dark mode for now; if one comes, it will be added through `theme.json`.
+7. **Drafting white by day, Lamplight at night.** Drafting white `#FCFCFA` is the page; pure white Surface `#FFFFFF` is reserved for cards. Not cream: warm off-white is the most common AI-generated ground, so the light page stays neutral. Dark follows the reader's system (or the header switch) with warm charcoal, cream text and a sage accent, from the same tokens in `theme.json`.
 8. **Focus-visible is non-negotiable.** `2px solid` accent ring, `outline-offset: 3px`. Keyboard users come first; the sharp focus ring also reads as engineering rigor.
 9. **No emoji in chrome.** Body content is the writer's call.
 

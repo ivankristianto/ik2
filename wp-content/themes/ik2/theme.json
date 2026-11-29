@@ -131,11 +131,73 @@
 					"note": "oklch(92% 0.03 345)",
 					"talk": "oklch(92% 0.03 25)"
 				},
+				"band": "oklch(22.9% 0.004 128.7)",
+				"bandText": "oklch(99.1% 0.003 106.4)",
+				"bandMuted": "oklch(77.4% 0.011 106.7)",
+				"bandAccent": "oklch(92.9% 0.012 162)",
 				"scrim": "color-mix(in srgb, var(--wp--preset--color--ink) 30%, transparent)",
 				"syntax": {
 					"comment": "var(--wp--preset--color--graphite)",
 					"keyword": "var(--wp--preset--color--signal-deep)",
-					"string": "#7A4E1C"
+					"string": "oklch(46.4% 0.087 65.6)"
+				}
+			},
+			"scheme": {
+				"light": {
+					"paper": "oklch(99.1% 0.003 106.4)",
+					"surface": "oklch(100.0% 0.000 0)",
+					"softPaper": "oklch(95.1% 0.005 106.5)",
+					"ink": "oklch(22.9% 0.004 128.7)",
+					"graphite": "oklch(40.7% 0.007 118.1)",
+					"dust": "oklch(47.6% 0.008 115.9)",
+					"line": "oklch(89.3% 0.009 106.6)",
+					"rule": "oklch(77.4% 0.011 106.7)",
+					"signal": "oklch(44.1% 0.056 173.2)",
+					"signalDeep": "oklch(36.0% 0.045 168.9)",
+					"signalSoft": "oklch(92.9% 0.012 162)",
+					"codePaper": "oklch(95.7% 0.005 106.5)",
+					"buildGreen": "oklch(47.8% 0.118 135.4)",
+					"amber": "oklch(50.9% 0.102 70.4)",
+					"red": "oklch(49.5% 0.142 31.2)"
+				},
+				"dark": {
+					"paper": "oklch(21.5% 0.010 70)",
+					"surface": "oklch(25.0% 0.010 70)",
+					"softPaper": "oklch(28.5% 0.010 70)",
+					"ink": "oklch(91.5% 0.016 85)",
+					"graphite": "oklch(79.6% 0.014 85)",
+					"dust": "oklch(74.7% 0.012 85)",
+					"line": "oklch(38.2% 0.010 70)",
+					"rule": "oklch(50.6% 0.010 70)",
+					"signal": "oklch(77.2% 0.070 173.2)",
+					"signalDeep": "oklch(82.8% 0.056 168.9)",
+					"signalSoft": "oklch(33.6% 0.038 162)",
+					"codePaper": "oklch(19.4% 0.010 70)",
+					"buildGreen": "oklch(74.6% 0.118 135.4)",
+					"amber": "oklch(72.3% 0.102 70.4)",
+					"red": "oklch(73.3% 0.142 31.2)",
+					"categoryWash": {
+						"wordpress": "oklch(34.8% 0.030 250)",
+						"ai": "oklch(34.8% 0.030 85)",
+						"performance": "oklch(34.8% 0.030 165)",
+						"webApis": "oklch(34.8% 0.030 295)",
+						"tooling": "oklch(34.8% 0.030 60)",
+						"guide": "oklch(34.8% 0.030 215)",
+						"note": "oklch(34.8% 0.030 345)",
+						"talk": "oklch(34.8% 0.030 25)"
+					},
+					"band": "oklch(14.5% 0.010 70)",
+					"bandText": "oklch(91.5% 0.016 85)",
+					"bandMuted": "oklch(69.9% 0.014 80.8)",
+					"bandAccent": "oklch(77.2% 0.070 173.2)",
+					"syntax": {
+						"string": "oklch(75.6% 0.087 65.6)"
+					},
+					"scrim": "color-mix(in srgb, oklch(0% 0 0) 55%, transparent)",
+					"shadow": {
+						"sm": "0 1px 2px rgba(0, 0, 0, 0.3)",
+						"md": "0 6px 24px rgba(0, 0, 0, 0.45)"
+					}
 				}
 			},
 			"corner": {

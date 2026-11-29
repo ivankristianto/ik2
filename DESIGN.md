@@ -174,7 +174,7 @@ The system rejects the marketing register. It does not look like a Medium templa
 - System fonts only; no webfont download.
 - Borders, whitespace, and type contrast carry hierarchy. No gradients, no glassmorphism, no decorative shadows.
 - Mono is the signal: dates, tags, metadata, eyebrows, code. Eyebrows are lowercase with no `//` prefix.
-- Light only. A future dark mode will arrive through `theme.json` (a style variation or settings), not hand-written CSS.
+- Light and dark. Dark is Lamplight: warm charcoal, cream text, a sage Bookcloth. The page follows the system setting, and a header switch pins either theme. Both palettes live in `theme.json`.
 
 ## Colors
 
@@ -208,9 +208,23 @@ A restrained palette of near-neutral greys plus one bookcloth green accent. No n
 
 These live in `settings.custom.color`, outside the palette, so they never appear in the editor's color picker.
 
-- **Syntax** (`syntax.*`): code block highlighting. Comments in Graphite, keywords and tags in Deep Bookcloth, strings and numbers in walnut `#7A4E1C` (5.8:1 on Code Paper); everything else stays Ink.
+- **Syntax** (`syntax.*`): code block highlighting. Comments in Graphite, keywords and tags in Deep Bookcloth, strings and numbers in walnut `oklch(46.4% 0.087 65.6)`, `#7A4E1C` (6.3:1 on Code Paper, 8.3:1 in dark); everything else stays Ink.
 - **Category washes** (`categoryWash.*`): the category pills on article rows and the related-post covers, one per category (WordPress, AI, performance, web APIs, tooling, guide, note, talk). Written in OKLCH at 92% lightness and 0.03 chroma with only the hue changing, so every pill and cover carries the same weight and the Graphite label keeps 6.97 to 7.13:1 on all of them. Misc and uncategorized posts stay on Soft Paper. Palette presets stay hex because the block editor cannot parse `oklch()`; these never reach its color picker.
-- **Scrim** (`scrim`): Ink at 30%, behind the command palette and the mobile nav drawer.
+- **Band** (`band`, `bandText`, `bandMuted`, `bandAccent`): the dark band behind the `/resume/` hero, its text, its quieter text and its green status word. In light they are Ink, Paper, Rule and Bookcloth Wash, exactly as before. In dark the band sits two surface steps below the ground (`oklch(14.5% 0.010 70)`) with cream text (15.4:1), a warm grey for the quieter text (7.4:1) and the sage Bookcloth for the status (9.9:1), so the hero stays a dark band in both themes. The Bookcloth status dot and tag fill reach only 2.3:1 on the light band, so they never carry meaning alone.
+- **Scrim** (`scrim`): Ink at 30%, behind the command palette and the mobile nav drawer. Black at 55% in dark.
+
+### Light and dark
+
+Every colour has a light and a dark value in `settings.custom.scheme` (`light` and `dark`), written as static `oklch()`. The dark set is Lamplight from ik2-brand v0.4.1 (`tokens-dark.css`, decision D14): lightness comes from a curve over the light values, surfaces step up 0.035 from a 21.5% ground, neutrals lean warm (hue 70 for grounds and borders, 85 for text, chroma 0.010 to 0.016), Bookcloth keeps its hue as a sage, and the category washes drop to 34.8% lightness.
+
+- **The palette presets stay hex, for the editor.** The block editor reads them to draw swatches and to run its contrast warning, and that warning can't parse `oklch()`. Tested 2026-11-29 on WordPress 7.1.4: with OKLCH presets the swatches drew fine, but the editor flagged every pair as low contrast, Ink on Paper (16.5:1) included. With hex it flags Line on Paper and stays quiet on Ink on Paper. `color.custom` is off, so there is no custom colour picker to test.
+- **The front end paints OKLCH.** `src/styles/_color-scheme.scss`, inlined with the critical CSS, points each `--wp--preset--color--*` at `--wp--custom--scheme--light--*`, and at `--wp--custom--scheme--dark--*` under `prefers-color-scheme: dark` or `[data-theme="dark"]`. The light OKLCH values render the hex presets: Chrome rounds a few channels by one step out of 255 (Bookcloth draws as `#2E5D50`), which no one can see. `pnpm tokens` fails when a light value stops rendering its hex preset or a dark value goes missing.
+- **The mapping lives in that one file.** Components read the same tokens in both themes, so nothing else needs a dark rule. Values derived from a token on `:root` (the scrim, the syntax colours, the shadows) are redeclared there too, because `var()` resolves where it is declared.
+- **`color-scheme: light dark`** is declared on the root and in a `<meta>` tag (`inc/color-scheme.php`), so native controls, scrollbars and the first frame match the theme, and Safari's adaptive dark mode leaves the page alone.
+- **The switch** is one button in the header, after Search on desktop and before Resume on phones. It flips between light and dark and stores the choice in `localStorage` as `ik2-theme`; choosing the theme the system already shows clears it, so the page follows the system again. `assets/js/theme-switch.js` is inlined at the top of `<head>` and sets `data-theme` on `<html>` before first paint. Without JavaScript the button stays hidden and the page follows the system through CSS alone.
+- **Browsers without `oklch()`** (before 2023) skip the mapping behind `@supports` and keep the hex palette, light only, with the switch hidden.
+- **Print is always light**, whatever the screen shows. `prefers-contrast: more` swaps Line, Rule and Dust for Graphite in both themes. Forced colours replace the palette, as before.
+- **Images are left alone.** No filter, no inversion. Lab tools run in a cross-origin frame on `lab.ivankristianto.com` and stay light until that site adds its own dark theme.
 
 ### Named Rules
 
@@ -424,7 +438,7 @@ The site itself has no boxed form fields (lab tools do, see Lab above). The two 
 - **Don't** add an icon next to a heading to make it feel designed.
 - **Don't** use stock photography or marketing hero imagery. Post images are screenshots, talk photos, or event photos Ivan took.
 - **Don't** make the header sticky.
-- **Don't** add dark-mode CSS or `prefers-color-scheme` blocks.
+- **Don't** write a colour for one theme in a component, invert anything with a filter, or add a `prefers-color-scheme` block outside `_color-scheme.scss`. Add the token to both halves of `settings.custom.scheme` instead.
 
 ## Tokens
 
@@ -448,8 +462,10 @@ The `settings.custom` groups:
 | `transition`         | `--wp--custom--transition--`            | base `200ms ease`, drawer `280ms cubic-bezier(0.22, 1, 0.36, 1)`                           |
 | `corner`             | `--wp--custom--corner--`                | shape `squircle`, radius md 0.75rem and lg 1rem (used only where the squircle is drawn)     |
 | `focus`              | `--wp--custom--focus--`                 | width 2px, offset 3px                                                                      |
+| `color.band*`        | `--wp--custom--color--band`, `--band-text`, `--band-muted`, `--band-accent` | the `/resume/` hero band, its text, quieter text and status; light values here, dark ones in `scheme.dark` |
 | `color.scrim`        | `--wp--custom--color--scrim`            | Ink at 30%, for the palette and drawer overlays                                            |
 | `color.syntax`       | `--wp--custom--color--syntax--`         | comment, keyword, string colors for code block highlighting                                |
+| `scheme`             | `--wp--custom--scheme--`                | `light` and `dark` OKLCH values for every palette slug, plus the dark washes, band, syntax string, scrim and shadows; mapped onto the presets by `_color-scheme.scss` |
 | `width`              | `--wp--custom--width--`                 | full 80rem (1280px)                                                                        |
 | `fontSize`           | `--wp--custom--font-size--`             | numeral, the 404 page number only                                                          |
 | `target`             | `--wp--custom--target--`                | size 1.5rem (24px), the WCAG 2.5.8 minimum for links and buttons set in small text         |
