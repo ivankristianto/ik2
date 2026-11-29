@@ -281,7 +281,7 @@ See [`design-system/README.md`](./design-system/README.md) and [`CLAUDE.md`](./C
 ## Conventions
 
 -   One accent color: **Bookcloth green `#2F5D50`** (palette slug `signal`). Status colors (green/amber/red) are for status only.
--   Light only for now. A dark mode, if it comes, will be added through `theme.json`.
+-   Light and dark. Dark (Lamplight) follows the system, and a header switch pins either theme. Both palettes live in `theme.json`.
 -   System fonts only — no webfonts.
 -   Borders + whitespace do the hierarchy work. No drop shadows beyond card hover and the command palette.
 -   First-person, working-engineer voice in any prose.

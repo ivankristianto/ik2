@@ -80,7 +80,7 @@ The theme's front-end CSS is split for load performance — there is **no monoli
 These are enforced by the design brief (see `design-system/README.md`). They affect what you may add, not just what you write:
 
 - **One accent color**: Bookcloth green `#2F5D50` (palette slug `signal`). Anything that looks "accent-y" must be `var(--wp--preset--color--signal)` in CSS or `$color-signal` in SCSS (`var(--color-accent)` in the prototype kits). The old terracotta and blue accents are retired. Status colors (green/amber/red) are for status only.
-- **Light only.** No dark-mode CSS and no `prefers-color-scheme` blocks. If a dark mode comes later, it will be added through `theme.json` (a style variation or settings).
+- **Light and dark (Lamplight).** Both palettes live in `theme.json` `settings.custom.scheme` as OKLCH; the palette presets stay hex for the editor. `src/styles/_color-scheme.scss` is the only place that maps them (system preference, plus `data-theme` from the header switch). Never write a one-theme colour in a component, never invert with a filter, and add any new colour to both halves of `scheme`. Details in DESIGN.md, Light and dark.
 - **Drafting white `#FCFCFA`** is the page background; pure white Surface `#FFFFFF` is reserved for cards.
 - **System fonts only.** Do not add a `@font-face` or load a webfont unless the user asks.
 - **No shadows** beyond `--shadow-sm` (card hover) and `--shadow-md` (modal/palette). No gradients, no glassmorphism, no grain, no marketing-style hero imagery.
