@@ -133,6 +133,8 @@
 				},
 				"band": "oklch(22.9% 0.004 128.7)",
 				"bandText": "oklch(99.1% 0.003 106.4)",
+				"bandMuted": "oklch(77.4% 0.011 106.7)",
+				"bandAccent": "oklch(92.9% 0.012 162)",
 				"scrim": "color-mix(in srgb, var(--wp--preset--color--ink) 30%, transparent)",
 				"syntax": {
 					"comment": "var(--wp--preset--color--graphite)",
@@ -186,6 +188,8 @@
 					},
 					"band": "oklch(14.5% 0.010 70)",
 					"bandText": "oklch(91.5% 0.016 85)",
+					"bandMuted": "oklch(69.9% 0.014 80.8)",
+					"bandAccent": "oklch(77.2% 0.070 173.2)",
 					"syntax": {
 						"string": "oklch(75.6% 0.087 65.6)"
 					},

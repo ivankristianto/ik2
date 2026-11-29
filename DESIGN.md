@@ -210,7 +210,7 @@ These live in `settings.custom.color`, outside the palette, so they never appear
 
 - **Syntax** (`syntax.*`): code block highlighting. Comments in Graphite, keywords and tags in Deep Bookcloth, strings and numbers in walnut `oklch(46.4% 0.087 65.6)`, `#7A4E1C` (6.3:1 on Code Paper, 8.3:1 in dark); everything else stays Ink.
 - **Category washes** (`categoryWash.*`): the category pills on article rows and the related-post covers, one per category (WordPress, AI, performance, web APIs, tooling, guide, note, talk). Written in OKLCH at 92% lightness and 0.03 chroma with only the hue changing, so every pill and cover carries the same weight and the Graphite label keeps 6.97 to 7.13:1 on all of them. Misc and uncategorized posts stay on Soft Paper. Palette presets stay hex because the block editor cannot parse `oklch()`; these never reach its color picker.
-- **Band** (`band`, `bandText`): the dark band behind the `/resume/` hero, and its text. Ink and Paper in light; in dark a band two surface steps below the ground (`oklch(14.5% 0.010 70)`) with cream text, so the hero stays a dark band in both themes. Quieter hero text mixes `bandText` 72% into `band` (8.4:1 light, 7.4:1 dark). Bookcloth marks on the band (the status dot, the tag fill) reach only 2.3:1 in light, so they never carry meaning alone.
+- **Band** (`band`, `bandText`, `bandMuted`, `bandAccent`): the dark band behind the `/resume/` hero, its text, its quieter text and its green status word. In light they are Ink, Paper, Rule and Bookcloth Wash, exactly as before. In dark the band sits two surface steps below the ground (`oklch(14.5% 0.010 70)`) with cream text (15.4:1), a warm grey for the quieter text (7.4:1) and the sage Bookcloth for the status (9.9:1), so the hero stays a dark band in both themes. The Bookcloth status dot and tag fill reach only 2.3:1 on the light band, so they never carry meaning alone.
 - **Scrim** (`scrim`): Ink at 30%, behind the command palette and the mobile nav drawer. Black at 55% in dark.
 
 ### Light and dark
@@ -462,7 +462,7 @@ The `settings.custom` groups:
 | `transition`         | `--wp--custom--transition--`            | base `200ms ease`, drawer `280ms cubic-bezier(0.22, 1, 0.36, 1)`                           |
 | `corner`             | `--wp--custom--corner--`                | shape `squircle`, radius md 0.75rem and lg 1rem (used only where the squircle is drawn)     |
 | `focus`              | `--wp--custom--focus--`                 | width 2px, offset 3px                                                                      |
-| `color.band`         | `--wp--custom--color--band`, `--band-text` | the `/resume/` hero band and its text, light values; dark ones in `scheme.dark` |
+| `color.band*`        | `--wp--custom--color--band`, `--band-text`, `--band-muted`, `--band-accent` | the `/resume/` hero band, its text, quieter text and status; light values here, dark ones in `scheme.dark` |
 | `color.scrim`        | `--wp--custom--color--scrim`            | Ink at 30%, for the palette and drawer overlays                                            |
 | `color.syntax`       | `--wp--custom--color--syntax--`         | comment, keyword, string colors for code block highlighting                                |
 | `scheme`             | `--wp--custom--scheme--`                | `light` and `dark` OKLCH values for every palette slug, plus the dark washes, band, syntax string, scrim and shadows; mapped onto the presets by `_color-scheme.scss` |
