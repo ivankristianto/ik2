@@ -29,39 +29,47 @@ $washes: "wordpress", "ai", "performance", "web-apis", "tooling", "guide", "note
 	--wp--preset--shadow--md: var(--wp--custom--scheme--dark--shadow--md);
 }
 
+// Browsers without oklch() (before 2023) keep WordPress's hex palette, light only.
 :root {
-	color-scheme: light dark;
-
-	@include palette(light);
-}
-
-// The editor canvas gets this file through add_editor_style() and stays light,
-// like the editor's own swatches and contrast checks.
-:root[data-theme="light"],
-:root.block-editor-iframe__html {
 	color-scheme: light;
 }
 
-// Screen only, so a reader in dark mode still prints ink on paper.
-@media screen and (prefers-color-scheme: dark) {
-
-	:root:not([data-theme="light"], .block-editor-iframe__html) {
-
-		@include dark;
-	}
-}
-
-@media screen {
-
-	:root[data-theme="dark"] {
-
-		@include dark;
-	}
-}
-
-@media print {
+@supports (color: oklch(0% 0 0)) {
 
 	:root {
+		color-scheme: light dark;
+
+		@include palette(light);
+	}
+
+	// The editor canvas gets this file through add_editor_style() and stays light,
+	// like the editor's own swatches and contrast checks.
+	:root[data-theme="light"],
+	:root.block-editor-iframe__html {
 		color-scheme: light;
+	}
+
+	// Screen only, so a reader in dark mode still prints ink on paper.
+	@media screen and (prefers-color-scheme: dark) {
+
+		:root:not([data-theme="light"], .block-editor-iframe__html) {
+
+			@include dark;
+		}
+	}
+
+	@media screen {
+
+		:root[data-theme="dark"] {
+
+			@include dark;
+		}
+	}
+
+	@media print {
+
+		:root {
+			color-scheme: light;
+		}
 	}
 }

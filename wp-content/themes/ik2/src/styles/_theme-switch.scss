@@ -32,8 +32,12 @@
 	}
 }
 
-:root[data-theme-switch] .ik-theme-switch {
-	display: inline-flex;
+// Only where the dark palette can render (see _color-scheme.scss).
+@supports (color: oklch(0% 0 0)) {
+
+	:root[data-theme-switch] .ik-theme-switch {
+		display: inline-flex;
+	}
 }
 
 .ik-theme-switch__label {
