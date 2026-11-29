@@ -64,6 +64,15 @@
 	root.dataset.themeSwitch = '';
 	apply( stored() );
 
+	// The header is parsed long before DOMContentLoaded; set the button's state as soon as it exists.
+	const early = new window.MutationObserver( () => {
+		if ( document.querySelector( '.ik-theme-switch' ) ) {
+			sync();
+			early.disconnect();
+		}
+	} );
+	early.observe( root, { childList: true, subtree: true } );
+
 	document.addEventListener( 'click', toggle );
 	document.addEventListener( 'DOMContentLoaded', sync );
 	systemDark.addEventListener( 'change', sync );
