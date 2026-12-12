@@ -18,6 +18,7 @@ function bootstrap(): void {
 	Setup\bootstrap();
 	Assets\bootstrap();
 	ColorScheme\bootstrap();
+	SeasonPreview\bootstrap();
 	Patterns\bootstrap();
 	Blocks\bootstrap();
 	BlockStyles\bootstrap();

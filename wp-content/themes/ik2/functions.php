@@ -15,6 +15,7 @@ require_once __DIR__ . '/inc/namespace.php';
 require_once __DIR__ . '/inc/setup.php';
 require_once __DIR__ . '/inc/assets.php';
 require_once __DIR__ . '/inc/color-scheme.php';
+require_once __DIR__ . '/inc/season-preview.php';
 require_once __DIR__ . '/inc/patterns.php';
 require_once __DIR__ . '/inc/blocks.php';
 require_once __DIR__ . '/inc/block-styles.php';

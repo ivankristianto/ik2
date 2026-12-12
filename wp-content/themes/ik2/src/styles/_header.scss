@@ -2,8 +2,8 @@
 @use 'corner' as *;
 
 .ik-header {
-	background: $color-paper;
-	border-bottom: 1px solid $color-line;
+	background: var(--season-wash, #{$color-paper});
+	border-bottom: 1px solid var(--season-header-rule, #{$color-line});
 	padding-block: $space-5;
 }
 
@@ -44,7 +44,7 @@
 			color: $color-ink;
 			background: transparent;
 			text-decoration: underline;
-			text-decoration-color: $color-signal;
+			text-decoration-color: var(--season-motif-ink, #{$color-signal});
 			text-decoration-thickness: 0.08em;
 			text-underline-offset: 0.18em;
 		}
@@ -379,7 +379,7 @@
 	.ik-header .wp-block-navigation__responsive-container-content .wp-block-navigation-item__content.wp-block-navigation-item__content[aria-current='page'],
 	.ik-header .wp-block-navigation__responsive-container-content .wp-block-navigation-item__content.wp-block-navigation-item__content.current-menu-item {
 		color: $color-signal-deep;
-		background: $color-signal-soft;
+		background: var(--season-wash, #{$color-signal-soft});
 		font-weight: $weight-semibold;
 		text-decoration: none;
 	}

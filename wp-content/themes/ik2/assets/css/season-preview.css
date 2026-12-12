@@ -1,0 +1,66 @@
+/* Seasonal roles and masks from ik2-brand v0.6.1. */
+@supports (color: light-dark(black, white)) {
+
+	:root[data-season="christmas"] {
+		--season-wash: var(--wp--custom--season--christmas--wash);
+		--season-motif-ink: var(--wp--custom--season--christmas--motif-ink);
+		--season-motif-detail: var(--wp--custom--season--christmas--motif-detail);
+		--season-motif-shape: url(../images/seasons/christmas-motif.svg);
+		--season-motif-detail-shape: url(../images/seasons/christmas-motif-detail.svg);
+	}
+
+	:root[data-season="new-year"] {
+		--season-wash: var(--wp--custom--season--new-year--wash);
+		--season-motif-ink: var(--wp--custom--season--new-year--motif-ink);
+		--season-motif-detail: var(--wp--custom--season--new-year--motif-detail);
+		--season-motif-shape: url(../images/seasons/new-year-motif.svg);
+		--season-motif-detail-shape: url(../images/seasons/new-year-motif-detail.svg);
+	}
+
+	:root[data-season="christmas"],
+	:root[data-season="new-year"] {
+		--season-header-rule: color-mix(in srgb, var(--season-motif-detail), var(--wp--preset--color--line));
+	}
+
+	[data-season] .ik-hero__secondary a {
+		text-decoration: underline;
+		text-decoration-color: var(--season-motif-detail);
+		text-underline-offset: 0.2em;
+	}
+
+	[data-season] .ik-header {
+		position: relative;
+	}
+
+	[data-season] .ik-header::before,
+	[data-season] .ik-header::after {
+		content: "";
+		position: absolute;
+		inset-block-end: 0;
+		inset-inline-end: var(--wp--preset--spacing--5);
+		inline-size: var(--wp--preset--spacing--6);
+		block-size: var(--wp--preset--spacing--4);
+		mask-position: center;
+		mask-repeat: no-repeat;
+		mask-size: contain;
+		pointer-events: none;
+	}
+
+	[data-season] .ik-header::before {
+		background: var(--season-motif-ink);
+		mask-image: var(--season-motif-shape);
+	}
+
+	[data-season] .ik-header::after {
+		background: var(--season-motif-detail);
+		mask-image: var(--season-motif-detail-shape);
+	}
+}
+
+@media (forced-colors: active), print {
+
+	[data-season] .ik-header::before,
+	[data-season] .ik-header::after {
+		display: none;
+	}
+}
