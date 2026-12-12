@@ -86,7 +86,7 @@ RUN pnpm build \
 # ---------------------------------------------------------------------------
 # Stage 3 — base runtime (shared between dev + prod)
 # ---------------------------------------------------------------------------
-FROM wordpress:7.1.5-php8.5-fpm-alpine AS base
+FROM wordpress:7.2.0-php8.5-fpm-alpine AS base
 
 ARG PHP_MIN_VERSION
 RUN php -r 'if (!version_compare(PHP_VERSION, getenv("PHP_MIN_VERSION"), ">=")) { fwrite(STDERR, "PHP " . PHP_VERSION . " found, " . getenv("PHP_MIN_VERSION") . " required. Rebuild with --pull.\n"); exit(1); }'
