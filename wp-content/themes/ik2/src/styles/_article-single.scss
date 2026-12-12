@@ -837,7 +837,7 @@
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.2em;
-		text-decoration-color: color-mix(in srgb, #{$color-signal} 45%, transparent);
+		text-decoration-color: var(--season-motif-detail, color-mix(in srgb, #{$color-signal} 45%, transparent));
 		transition: color $transition-base, text-decoration-color $transition-base;
 	}
 }
