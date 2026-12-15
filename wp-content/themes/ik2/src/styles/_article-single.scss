@@ -72,7 +72,7 @@
 	margin-block-start: $space-8;
 	padding-top: $space-4;
 	border-top: 1px solid $color-line;
-	scroll-margin-top: $space-7;
+	scroll-margin-top: calc(var(--ik-scroll-offset, 0px) + #{$space-7});
 }
 
 /* ---- Related posts (patterns/single-article-related.php) ---------------- */
@@ -507,7 +507,7 @@
 		letter-spacing: $tracking-tighter;
 		margin-top: $space-7;
 		margin-bottom: 0;
-		scroll-margin-top: $space-7;
+		scroll-margin-top: calc(var(--ik-scroll-offset, 0px) + #{$space-7});
 	}
 
 	h3.wp-block-heading,
@@ -517,7 +517,7 @@
 		letter-spacing: $tracking-tight;
 		margin-top: $space-6;
 		margin-bottom: 0;
-		scroll-margin-top: $space-7;
+		scroll-margin-top: calc(var(--ik-scroll-offset, 0px) + #{$space-7});
 
 		// subtitle bottoms out at 22px near 900px, under the desktop h4.
 		@media (min-width: 56.25em) {
@@ -1403,7 +1403,7 @@
 	border-radius: $radius-sm;
 	font-family: $font-mono;
 	text-decoration: none;
-	scroll-margin-top: $space-7;
+	scroll-margin-top: calc(var(--ik-scroll-offset, 0px) + #{$space-7});
 	transition: color $transition-base, background $transition-base;
 }
 
@@ -1420,7 +1420,7 @@
 	margin-inline: calc(-1 * #{$space-2});
 	border-radius: $radius-sm;
 	overflow-wrap: anywhere;
-	scroll-margin-top: $space-7;
+	scroll-margin-top: calc(var(--ik-scroll-offset, 0px) + #{$space-7});
 	transition: background $transition-base;
 }
 
@@ -1636,13 +1636,18 @@
 			background: $color-signal;
 			pointer-events: none;
 
-			// Under the header's stacking context (z-index 10), so the open mobile drawer covers it.
-			z-index: 9;
+			// Above the sticky header (z-index 10), so line and header share the top edge.
+			z-index: 11;
 			scale: 0 1;
 			transform-origin: left;
 			animation: ik-reading-progress auto linear both;
 			animation-timeline: --ik-reading;
 			animation-range: exit-crossing 0% contain 100%;
+		}
+
+		// Back under the header while the mobile menu is open, so the drawer's scrim covers it.
+		.ik-has-reading-progress:has(.is-menu-open) .ik-article__body::before {
+			z-index: 9;
 		}
 
 		// Core's admin-bar.css stops fixing the bar at this px width, so the line goes back to the top.

@@ -165,7 +165,7 @@ components:
 
 This is the design of a well-kept lab notebook. Open it and the page is drafting white, the ink is near-black, and the only color you see is the occasional mark in bookcloth green, the color of a cloth-bound notebook spine: a link the writer wants you to follow, a tag for a topic, a focus ring that won't let you lose your place. Everything else is type, line, and whitespace doing the hierarchy work. The personality comes from the contrast between the system sans body and the system mono metadata. The page is for reading, the metadata is for scanning, and the two never get confused.
 
-The system rejects the marketing register. It does not look like a Medium template, a Substack newsletter, a SaaS landing page, or an AI tool launch. It does not animate on scroll (the `/resume` lines are the one exception), it does not bounce on hover, it does not have a hero image. It is the design of someone who already has a job and is publishing because they have something to say. When in doubt, widen the margins instead of adding a shadow; tighten the type instead of adding an icon.
+The system rejects the marketing register. It does not look like a Medium template, a Substack newsletter, a SaaS landing page, or an AI tool launch. It does not animate on scroll (the `/resume` lines and the header sliding out of the way are the exceptions), it does not bounce on hover, it does not have a hero image. It is the design of someone who already has a job and is publishing because they have something to say. When in doubt, widen the margins instead of adding a shadow; tighten the type instead of adding an icon.
 
 **Key Characteristics:**
 
@@ -338,7 +338,7 @@ Every component reads tokens. No hardcoded hex, px, or ms appears in component C
 - **Hero CTA:** the `hero-cta` block style on core Button. An oversized bold text link at `large` size (`x-large` on phones) with a mono arrow, underlined by a 2px Bookcloth bar painted as a sized background. Hover thickens the bar to 4px and turns the text Deep Bookcloth.
 - **Focus:** `2px solid` Bookcloth with a 3px offset (`custom.focus`). Always visible. Rows inside a scrolling list or track (palette results, lightbox slides) draw the same ring inset (`$focus-offset-inset`), because the scroller would clip it outside.
 - **Transitions:** `custom.transition.base` (200ms ease) on color, background, border, and box-shadow only. No transform, no scale.
-- **Reading progress (long posts only):** a 2px Bookcloth line fixed at the viewport top (below a logged-in admin bar) fills as the article body scrolls past, from 0 when the body's top reaches that edge to full when the body's last line reaches the bottom of the viewport, so it finishes on any screen height. The feature image, tags and related posts never count. Only public posts of 5 minutes or more get it (`inc/reading-progress.php`, from the same estimate as the "min read" label). It is the body's own `::before` driven by a view timeline: no markup, no script, no layout space, and it sits under the header's stacking context. Same gates as the resume below, so print, reduced motion, forced colors and engines without support show no line and no empty track.
+- **Reading progress (long posts only):** a 2px Bookcloth line fixed at the viewport top (below a logged-in admin bar) fills as the article body scrolls past, from 0 when the body's top reaches that edge to full when the body's last line reaches the bottom of the viewport, so it finishes on any screen height. The feature image, tags and related posts never count. Only public posts of 5 minutes or more get it (`inc/reading-progress.php`, from the same estimate as the "min read" label). It is the body's own `::before` driven by a view timeline: no markup, no script, no layout space. It sits above the sticky header, so the line and the header share the viewport's top edge, and drops back under the header while the mobile menu is open so the drawer's scrim covers it. Progress is measured from that top edge whether the header shows or not, so it never jumps when the scroll direction flips. Same gates as the resume below, so print, reduced motion, forced colors and engines without support show no line and no empty track.
 - **Scroll-linked emphasis (`/resume` only):** a reading line sits at mid-viewport. Section rules after Experience draw as their title rises the first 16rem (40vh on short screens) into the viewport, the Experience spine fills in Bookcloth down to it, and the row or section crossing it marks its year or number in Bookcloth. Only lines draw and marks recolor; content never fades, slides, or scales. CSS scroll-driven animations only, behind `prefers-reduced-motion: no-preference`, `forced-colors: none`, `screen`, and an `@supports` check, so print, reduced motion, forced colors, and engines without support get the static page.
 
 ### Chips
@@ -390,8 +390,8 @@ The site itself has no boxed form fields (lab tools do, see Lab above). The two 
 ### Navigation
 
 - **Desktop:** plain links in Graphite at `x-small`, 8px by 12px padding, 44px tall, no underline at rest. Hover turns Bookcloth. The current page goes Ink with a Bookcloth underline (0.08em thick, 0.18em offset).
-- **Mobile (768px and below):** the core navigation hamburger opens a drawer over the scrim. Rows are 56px tall at `base` size with small radius; hover fills Soft Paper, and the current item fills Bookcloth Wash with Deep Bookcloth semibold text. The drawer slides in on `custom.transition.drawer`, the one transition exception. The `/resume` scroll-linked lines are the one scroll exception.
-- **Not sticky.** The header scrolls away with the page.
+- **Mobile (768px and below):** the core navigation hamburger opens a drawer over the scrim. Rows are 56px tall at `base` size with small radius; hover fills Soft Paper, and the current item fills Bookcloth Wash with Deep Bookcloth semibold text. The drawer slides in on `custom.transition.drawer`. The `/resume` scroll-linked lines and the hiding header are the scroll exceptions.
+- **Hides on scroll down (where supported).** The header is sticky and slides up out of view while you scroll down, then comes back on any scroll up. It is CSS only: a `scroll-state(scrolled)` container query on `html` (`src/styles/_header.scss`). It stays shown at the top of the page, while anything in it has keyboard focus, and while the mobile menu is open, since a translated header would clip the fixed drawer. Reduced motion shows and hides it without the slide (`custom.transition.base` otherwise). Content in `<main>` takes the shown header's height as `scroll-margin-top`, so anchors, the skip link target and focused elements land below it. The sticky position, its z-index and that offset all sit inside a container query that matches every `scrolled` state, so engines without `scrolled` support skip all of it and keep the header that scrolls away with the page, with no offset.
 
 ### Code Blocks
 
@@ -433,12 +433,12 @@ The site itself has no boxed form fields (lab tools do, see Lab above). The two 
 - **Don't** build the SaaS hero-metric block (big number, small label, supporting stats).
 - **Don't** repeat identical icon-heading-text card grids. Article rows sit in a dated list, guides have numbers, notes lead with the date.
 - **Don't** reach for a modal first. Inline disclosure, an expanded section, or a new page come before it.
-- **Don't** animate layout properties, bounce, scale, or add entrance and scroll animations. The `/resume` scroll-linked lines and marks are the one exception.
+- **Don't** animate layout properties, bounce, scale, or add entrance and scroll animations. The `/resume` scroll-linked lines and marks, and the header's hide-on-scroll slide, are the exceptions.
 - **Don't** put emoji in chrome (nav, footer, buttons, headings, eyebrows).
 - **Don't** use em dashes in copy.
 - **Don't** add an icon next to a heading to make it feel designed.
 - **Don't** use stock photography or marketing hero imagery. Post images are screenshots, talk photos, or event photos Ivan took.
-- **Don't** make the header sticky.
+- **Don't** add a second sticky bar, or a shrinking or condensed header state.
 - **Don't** write a colour for one theme in a component, invert anything with a filter, or add a `prefers-color-scheme` block outside `_color-scheme.scss`. Add the token to both halves of `settings.custom.scheme` instead.
 
 ## Tokens
