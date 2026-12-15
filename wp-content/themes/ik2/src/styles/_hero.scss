@@ -197,8 +197,11 @@
 // display: contents lifts the copy into the layout grid next to the portrait.
 @media (max-width: 56.25em) {
 
+	// The portrait comes last in the markup, so the first row is reserved at its
+	// height; otherwise the title and copy drop when it is parsed (CLS).
 	.ik-hero__layout {
 		grid-template-columns: 5.5rem minmax(0, 1fr);
+		grid-template-rows: minmax(5.5rem, auto);
 		gap: 0 $space-4;
 	}
 
