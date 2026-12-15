@@ -30,5 +30,6 @@ require_once __DIR__ . '/inc/footnotes.php';
 require_once __DIR__ . '/inc/heading-anchors.php';
 require_once __DIR__ . '/inc/seo.php';
 require_once __DIR__ . '/inc/reading-time.php';
+require_once __DIR__ . '/inc/reading-progress.php';
 
 bootstrap();

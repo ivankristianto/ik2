@@ -1598,3 +1598,63 @@
 		margin: $space-6 0;
 	}
 }
+
+/* ---- Reading progress (inc/reading-progress.php) ----------------------- */
+
+// The body class marks long public posts. The line is the body's own ::before,
+// fixed to the viewport, so it needs no markup and no timeline-scope. Nothing
+// is drawn outside this block, so print, reduced motion, forced colors and
+// engines without view timelines get no line and no empty track.
+@keyframes ik-reading-progress {
+
+	to {
+		scale: 1 1;
+	}
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+
+	// The animation-range check filters out engines with only partial support.
+	@supports ((animation-timeline: view()) and (animation-range: exit-crossing)) {
+
+		// The reference line is the viewport top, or the bottom of a fixed admin bar.
+		.ik-has-reading-progress .ik-article__body {
+			view-timeline: --ik-reading block;
+			view-timeline-inset: var(--wp-admin--admin-bar--height, 0) auto;
+		}
+
+		// Starts when the body's top edge reaches the line and fills when its bottom edge reaches
+		// the viewport bottom (contain 100%), so every screen can finish and the feature image,
+		// tags and related posts never count. A page that can't scroll the body to the line keeps
+		// the line at 0, so it never shows stuck half-full. contain 0% would draw one there.
+		.ik-has-reading-progress .ik-article__body::before {
+			content: '';
+			position: fixed;
+			inset-block-start: var(--wp-admin--admin-bar--height, 0);
+			inset-inline: 0;
+			block-size: $focus-width;
+			background: $color-signal;
+			pointer-events: none;
+
+			// Under the header's stacking context (z-index 10), so the open mobile drawer covers it.
+			z-index: 9;
+			scale: 0 1;
+			transform-origin: left;
+			animation: ik-reading-progress auto linear both;
+			animation-timeline: --ik-reading;
+			animation-range: exit-crossing 0% contain 100%;
+		}
+
+		// Core's admin-bar.css stops fixing the bar at this px width, so the line goes back to the top.
+		@media (max-width: 600px) {
+
+			.ik-has-reading-progress .ik-article__body {
+				view-timeline-inset: 0 auto;
+			}
+
+			.ik-has-reading-progress .ik-article__body::before {
+				inset-block-start: 0;
+			}
+		}
+	}
+}

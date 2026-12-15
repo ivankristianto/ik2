@@ -32,4 +32,5 @@ function bootstrap(): void {
 	HeadingAnchors\bootstrap();
 	Seo\bootstrap();
 	ReadingTime\bootstrap();
+	ReadingProgress\bootstrap();
 }
