@@ -362,6 +362,11 @@ function onClose() {
  * @param {KeyboardEvent} e The keydown event, scoped to the dialog.
  */
 function onKeydown( e ) {
+	// An IME (Japanese, Chinese, Korean) uses Enter and the arrows to pick and confirm
+	// a conversion. keyCode 229 covers Safari, which clears isComposing too early.
+	if ( e.isComposing || e.keyCode === 229 ) {
+		return;
+	}
 	const option = e.target.closest( '.ik-cmdk__item' );
 	if ( e.target !== input && ! option ) {
 		return;
