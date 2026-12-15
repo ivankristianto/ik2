@@ -414,16 +414,15 @@
 
 /* ---- Hide-on-scroll sticky header ---------------------------------------- */
 
-// Shown header heights, rounded up, for scroll-padding. CSS can't read the header's
+// Shown header heights, rounded up, for the scroll offset. CSS can't read the header's
 // height, and between these breakpoints the nav wraps onto a second row.
 $header-shown-phone: 6.5rem;
 $header-shown-wrapped: 15.5rem;
 $header-shown-desktop: 8rem;
 
-// The root scroller remembers the last scroll direction for the query below.
+// The root scroller remembers the last scroll direction for the queries below.
 html {
 	container: ik-page / scroll-state;
-	scroll-padding-top: calc(var(--ik-header-top) + var(--ik-header-shown));
 
 	--ik-header-top: var(--wp-admin--admin-bar--height, 0px);
 	--ik-header-shown: #{$header-shown-desktop};
@@ -451,11 +450,27 @@ html {
 	}
 }
 
-// Sticky goes on the template-part wrapper: .ik-header's own parent is only as tall as it is.
-header.wp-block-template-part:has(> .ik-header) {
-	position: sticky;
-	top: var(--ik-header-top);
-	z-index: 10;
+// Matches in every scroll state, but only where scroll-state(scrolled) is understood. Other
+// engines skip the block and keep the header that scrolls away with the page.
+@container ik-page scroll-state((scrolled) or (not (scrolled))) {
+
+	// Sticky goes on the template-part wrapper: .ik-header's own parent is only as tall as it is.
+	header.wp-block-template-part:has(> .ik-header) {
+		position: sticky;
+		top: var(--ik-header-top);
+		z-index: 10;
+	}
+
+	// A container can't style itself, so html gets no scroll-padding. Content in <main> takes the
+	// offset as scroll-margin instead: anchors, the skip link target and focused elements land below
+	// the shown header. The palette lives outside <main>, so its list keeps its own scrolling.
+	body {
+		--ik-scroll-offset: calc(var(--ik-header-top) + var(--ik-header-shown));
+	}
+
+	:where(#ik-main, #ik-main *) {
+		scroll-margin-top: var(--ik-scroll-offset);
+	}
 }
 
 @media (prefers-reduced-motion: no-preference) {
