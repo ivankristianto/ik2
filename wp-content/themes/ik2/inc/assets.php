@@ -16,7 +16,7 @@
  *    optimise_core_block_style_delivery()).
  *  - Per-template section styles (`build/section-*.css`) are enqueued only on
  *    the templates that use them (see section_slugs_for_request()), and
- *    inlined on the front page, single posts and project pages.
+ *    inlined on the front page, single posts, project pages and article archives.
  *  - The command palette (JS and CSS) is not enqueued at all: `build/index.js`
  *    is a tiny loader that `import()`s the palette chunk, stylesheet included,
  *    on first use.
@@ -130,13 +130,13 @@ function enqueue_frontend_styles(): void {
 	// styles position (after core block styles) and keeps the cascade intact.
 	$inline = read_build_css( $build_dir . '/critical.css' );
 
-	// The front page, single posts and project pages (where search visitors land, usually on a
-	// cold cache) inline their section styles alongside the critical CSS. That
-	// leaves them with no render-blocking theme stylesheet at all, so first paint
-	// doesn't wait on a VeryHigh-priority CSS request. Other templates keep their
-	// section styles as cacheable external files.
-	$inline_sections = is_front_page() || is_singular( ARTICLE_POST_TYPES );
+	// The front page, single posts, project pages and the article archives (where
+	// search visitors land, usually on a cold cache) inline their section styles
+	// alongside the critical CSS. That leaves them with no render-blocking theme
+	// stylesheet at all, so first paint doesn't wait on a VeryHigh-priority CSS
+	// request. Other templates keep their section styles as cacheable external files.
 	$section_slugs   = section_slugs_for_request();
+	$inline_sections = is_front_page() || is_singular( ARTICLE_POST_TYPES ) || $section_slugs === [ 'articles' ];
 
 	if ( $inline_sections ) {
 		foreach ( $section_slugs as $slug ) {
@@ -410,7 +410,9 @@ function size_article_featured_image( array $attr, \WP_Post $attachment ): array
  * `sizes` for the featured image, shared by the `<img>` and its preload.
  */
 function article_featured_image_sizes(): string {
-	return sprintf( '(max-width: %1$dpx) 100vw, %1$dpx', ARTICLE_WIDE_PX );
+	// Below full width the image is the viewport less the root padding,
+	// clamp(1.5rem, 5vw, 2rem) a side. 3rem is the smallest total, so the pick is never too small.
+	return sprintf( '(max-width: %1$dpx) calc(100vw - 3rem), %2$dpx', ARTICLE_WIDE_PX + 64, ARTICLE_WIDE_PX );
 }
 
 /**
