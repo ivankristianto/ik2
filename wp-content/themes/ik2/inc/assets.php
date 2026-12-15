@@ -410,7 +410,9 @@ function size_article_featured_image( array $attr, \WP_Post $attachment ): array
  * `sizes` for the featured image, shared by the `<img>` and its preload.
  */
 function article_featured_image_sizes(): string {
-	return sprintf( '(max-width: %1$dpx) 100vw, %1$dpx', ARTICLE_WIDE_PX );
+	// Below full width the image is the viewport less the root padding,
+	// clamp(1.5rem, 5vw, 2rem) a side. 3rem is the smallest total, so the pick is never too small.
+	return sprintf( '(max-width: %1$dpx) calc(100vw - 3rem), %2$dpx', ARTICLE_WIDE_PX + 64, ARTICLE_WIDE_PX );
 }
 
 /**
