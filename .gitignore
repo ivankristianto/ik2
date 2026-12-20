@@ -41,6 +41,8 @@
 .claude/*
 !.claude/memory/
 !.claude/skills/
+!.claude/hooks/
+!.claude/settings.json
 .playwright-cli/
 
 # Logs

@@ -1,0 +1,32 @@
+{
+	"hooks": {
+		"SessionStart": [
+			{
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bash",
+						"args": [
+							"${CLAUDE_PROJECT_DIR}/.claude/hooks/on-session-start.sh"
+						],
+						"timeout": 10
+					}
+				]
+			}
+		],
+		"Stop": [
+			{
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bash",
+						"args": [
+							"${CLAUDE_PROJECT_DIR}/.claude/hooks/on-stop.sh"
+						],
+						"timeout": 600
+					}
+				]
+			}
+		]
+	}
+}
