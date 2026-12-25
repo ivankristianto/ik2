@@ -17,6 +17,8 @@ use function IK2\Plugin\PostTypes\Lab\Rules\display_address;
 use function IK2\Plugin\PostTypes\Lab\Rules\is_lab_url;
 use function IK2\Plugin\PostTypes\Lab\Rules\specimen_lines;
 
+use const IK2\Plugin\PostTypes\Lab\Rules\PLAY_ORIGIN;
+
 final class LabRulesTest extends TestCase {
 
 	private const ORIGIN = 'https://lab.ivankristianto.com';
@@ -55,6 +57,25 @@ final class LabRulesTest extends TestCase {
 		self::assertTrue( is_lab_url( 'http://localhost:8787/stub/', 'http://localhost:8787' ) );
 		self::assertFalse( is_lab_url( 'http://localhost:8788/stub/', 'http://localhost:8787' ) );
 		self::assertFalse( is_lab_url( 'https://lab.ivankristianto.com/', 'http://localhost:8787' ) );
+	}
+
+	public function test_games_pass_on_the_play_origin_only(): void {
+		self::assertSame( 'https://play.ivankristianto.com', PLAY_ORIGIN );
+		self::assertTrue( is_lab_url( 'https://play.ivankristianto.com/games/2048/', PLAY_ORIGIN ) );
+
+		foreach ( [
+			'https://lab.ivankristianto.com/games/2048/',
+			'https://www.ivankristianto.com/games/2048/',
+			'http://play.ivankristianto.com/games/2048/',
+			'https://play.ivankristianto.com:8443/games/2048/',
+			'https://play.ivankristianto.com.evil.test/games/2048/',
+			'https://play.ivankristianto.com@evil.test/',
+			'//play.ivankristianto.com/games/2048/',
+		] as $url ) {
+			self::assertFalse( is_lab_url( $url, PLAY_ORIGIN ), $url );
+		}
+
+		self::assertFalse( is_lab_url( 'https://play.ivankristianto.com/games/2048/', self::ORIGIN ) );
 	}
 
 	public function test_a_broken_origin_setting_matches_nothing(): void {

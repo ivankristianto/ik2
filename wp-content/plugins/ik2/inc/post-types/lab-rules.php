@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace IK2\Plugin\PostTypes\Lab\Rules;
 
 const DEFAULT_ORIGIN = 'https://lab.ivankristianto.com';
+const PLAY_ORIGIN    = 'https://play.ivankristianto.com';
 
 const DEFAULT_HEIGHT = 480;
 const MIN_HEIGHT     = 160;

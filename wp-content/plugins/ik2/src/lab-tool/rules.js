@@ -56,7 +56,12 @@ export function isFromOrigin( event, trusted ) {
  * @param {string}              labOrigin   Lab origin.
  * @return {number|null} Height in px, clamped.
  */
-export function resizeHeight( event, frameWindow, labOrigin ) {
+export function resizeHeight(
+	event,
+	frameWindow,
+	labOrigin,
+	messageType = RESIZE_MESSAGE
+) {
 	if ( ! frameWindow || event.source !== frameWindow ) {
 		return null;
 	}
@@ -67,7 +72,7 @@ export function resizeHeight( event, frameWindow, labOrigin ) {
 
 	const data = event.data;
 
-	if ( ! data || typeof data !== 'object' || data.type !== RESIZE_MESSAGE ) {
+	if ( ! data || typeof data !== 'object' || data.type !== messageType ) {
 		return null;
 	}
 

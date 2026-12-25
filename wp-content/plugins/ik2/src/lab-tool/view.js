@@ -15,7 +15,8 @@ function onMessage( event ) {
 		const height = resizeHeight(
 			event,
 			tool.querySelector( 'iframe' )?.contentWindow ?? null,
-			tool.dataset.labOrigin
+			tool.dataset.labOrigin,
+			tool.dataset.resizeMessage
 		);
 
 		if ( height !== null ) {
@@ -62,7 +63,9 @@ if ( tools.length ) {
 	);
 
 	for ( const tool of tools ) {
-		tool.dataset.state = 'loading';
-		nearViewport.observe( tool );
+		if ( tool.querySelector( '.ik-lab-tool__note' ) ) {
+			tool.dataset.state = 'loading';
+			nearViewport.observe( tool );
+		}
 	}
 }

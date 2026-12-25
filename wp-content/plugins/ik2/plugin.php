@@ -48,6 +48,7 @@ require_once __DIR__ . '/inc/post-types/project.php';
 require_once __DIR__ . '/inc/post-types/project-data.php';
 require_once __DIR__ . '/inc/post-types/project-links.php';
 require_once __DIR__ . '/inc/post-types/lab-rules.php';
+require_once __DIR__ . '/inc/post-types/play.php';
 require_once __DIR__ . '/inc/post-types/lab.php';
 require_once __DIR__ . '/inc/post-types/lab-links.php';
 require_once __DIR__ . '/inc/post-types/talk-meta.php';

@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace IK2\Plugin\PostTypes\Lab;
 
+use IK2\Plugin\PostTypes\Play;
+
 use function IK2\Plugin\CodeHighlight\register_built_script;
 
 defined( 'ABSPATH' ) || exit;
@@ -22,6 +24,17 @@ const NARROW_HEIGHT_META = 'lab_min_height_narrow';
 const SPECIMEN_META      = 'lab_specimen';
 
 const VIEW_HANDLE = 'ik2-lab-tool';
+
+const FRAME_ORIGINS = [
+	POST_TYPE      => [
+		'setting' => 'IK2_LAB_ORIGIN',
+		'default' => Rules\DEFAULT_ORIGIN,
+	],
+	Play\POST_TYPE => [
+		'setting' => 'IK2_PLAY_ORIGIN',
+		'default' => Rules\PLAY_ORIGIN,
+	],
+];
 
 /**
  * Register hooks owned by this module.
@@ -94,34 +107,36 @@ function register(): void {
  * Register the entry's meta: the tool URL, a link to its source, the frame's starting heights, and the index specimen.
  */
 function register_meta_fields(): void {
-	foreach ( [ TOOL_URL_META, SOURCE_URL_META ] as $key ) {
-		register_post_meta(
-			POST_TYPE,
-			$key,
-			[
-				'type'              => 'string',
-				'single'            => true,
-				'default'           => '',
-				'show_in_rest'      => true,
-				'sanitize_callback' => 'esc_url_raw',
-				'auth_callback'     => __NAMESPACE__ . '\\can_edit_posts',
-			]
-		);
-	}
+	foreach ( array_keys( FRAME_ORIGINS ) as $post_type ) {
+		foreach ( [ TOOL_URL_META, SOURCE_URL_META ] as $key ) {
+			register_post_meta(
+				$post_type,
+				$key,
+				[
+					'type'              => 'string',
+					'single'            => true,
+					'default'           => '',
+					'show_in_rest'      => true,
+					'sanitize_callback' => 'esc_url_raw',
+					'auth_callback'     => __NAMESPACE__ . '\\can_edit_posts',
+				]
+			);
+		}
 
-	foreach ( [ MIN_HEIGHT_META, NARROW_HEIGHT_META ] as $key ) {
-		register_post_meta(
-			POST_TYPE,
-			$key,
-			[
-				'type'              => 'integer',
-				'single'            => true,
-				'default'           => 0,
-				'show_in_rest'      => true,
-				'sanitize_callback' => 'absint',
-				'auth_callback'     => __NAMESPACE__ . '\\can_edit_posts',
-			]
-		);
+		foreach ( [ MIN_HEIGHT_META, NARROW_HEIGHT_META ] as $key ) {
+			register_post_meta(
+				$post_type,
+				$key,
+				[
+					'type'              => 'integer',
+					'single'            => true,
+					'default'           => 0,
+					'show_in_rest'      => true,
+					'sanitize_callback' => 'absint',
+					'auth_callback'     => __NAMESPACE__ . '\\can_edit_posts',
+				]
+			);
+		}
 	}
 
 	register_post_meta(
@@ -153,16 +168,20 @@ function can_edit_posts(): bool {
 }
 
 /**
- * The origin tools are framed from. `IK2_LAB_ORIGIN` (constant or env var) overrides it for local work.
+ * The one origin a section frames: https://developer.mozilla.org/en-US/docs/Glossary/Origin
+ *
+ * @param string $post_type Lab or play; anything else gets the lab origin.
  */
-function lab_origin(): string {
-	if ( defined( 'IK2_LAB_ORIGIN' ) && is_string( IK2_LAB_ORIGIN ) ) {
-		return IK2_LAB_ORIGIN;
+function frame_origin( string $post_type ): string {
+	[ 'setting' => $setting, 'default' => $default ] = FRAME_ORIGINS[ $post_type ] ?? FRAME_ORIGINS[ POST_TYPE ];
+
+	if ( defined( $setting ) && is_string( constant( $setting ) ) ) {
+		return constant( $setting );
 	}
 
-	$from_env = getenv( 'IK2_LAB_ORIGIN' );
+	$from_env = getenv( $setting );
 
-	return is_string( $from_env ) && '' !== $from_env ? $from_env : Rules\DEFAULT_ORIGIN;
+	return is_string( $from_env ) && '' !== $from_env ? $from_env : $default;
 }
 
 /**
@@ -177,7 +196,7 @@ function get_tool_data( int $lab_id ): array {
 	$narrow = (int) get_post_meta( $lab_id, NARROW_HEIGHT_META, true );
 
 	return [
-		'url'           => Rules\is_lab_url( $url, lab_origin() ) ? $url : '',
+		'url'           => Rules\is_lab_url( $url, frame_origin( (string) get_post_type( $lab_id ) ) ) ? $url : '',
 		'source'        => (string) get_post_meta( $lab_id, SOURCE_URL_META, true ),
 		'min_height'    => $height,
 		// A tool that stacks its panes on a phone is taller there; unset falls back to the desktop height.
