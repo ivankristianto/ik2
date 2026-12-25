@@ -11,10 +11,14 @@
 
 use IK2\Plugin\PostTypes\Lab;
 
+$ik2_is_game = is_singular( 'play' );
+$ik2_title   = $ik2_is_game ? __( 'More games', 'ik2' ) : __( 'More from the lab', 'ik2' );
+$ik2_all     = $ik2_is_game ? __( 'all games', 'ik2' ) : __( 'all entries', 'ik2' );
+
 $ik2_others = defined( 'IK2\\Plugin\\PostTypes\\Lab\\POST_TYPE' )
 	? get_posts(
 		[
-			'post_type'              => Lab\POST_TYPE,
+			'post_type'              => $ik2_is_game ? 'play' : Lab\POST_TYPE,
 			'post_status'            => 'publish',
 			'posts_per_page'         => 5,
 			'post__not_in'           => [ get_queried_object_id() ],
@@ -35,11 +39,11 @@ if ( empty( $ik2_others ) ) {
 	<!-- wp:group {"className":"ik-related__head","layout":{"type":"default"}} -->
 	<div class="wp-block-group ik-related__head">
 		<!-- wp:heading {"level":2,"className":"ik-related__title"} -->
-		<h2 class="wp-block-heading ik-related__title"><?php esc_html_e( 'More from the lab', 'ik2' ); ?></h2>
+		<h2 class="wp-block-heading ik-related__title"><?php echo esc_html( $ik2_title ); ?></h2>
 		<!-- /wp:heading -->
 
 		<!-- wp:paragraph {"className":"ik-related__note"} -->
-		<p class="ik-related__note"><a href="<?php echo esc_url( home_url( '/lab/' ) ); ?>"><?php esc_html_e( 'all entries', 'ik2' ); ?></a></p>
+		<p class="ik-related__note"><a href="<?php echo esc_url( home_url( $ik2_is_game ? '/play/' : '/lab/' ) ); ?>"><?php echo esc_html( $ik2_all ); ?></a></p>
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->

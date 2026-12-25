@@ -16,6 +16,8 @@ $ik2_excerpt  = has_excerpt( get_queried_object_id() ) ? get_the_excerpt( get_qu
 $ik2_has_tool = null !== $ik2_tool && '' !== $ik2_tool['url'];
 // The tool's frame carries the source link, so the record is for write-ups only.
 $ik2_source   = null !== $ik2_tool && ! $ik2_has_tool ? $ik2_tool['source'] : '';
+$ik2_kind     = $ik2_has_tool ? __( 'tool', 'ik2' ) : __( 'write-up', 'ik2' );
+$ik2_kind     = is_singular( 'play' ) ? __( 'game', 'ik2' ) : $ik2_kind;
 $ik2_modified = get_the_modified_date( 'Y-m-d', get_queried_object_id() );
 $ik2_date     = get_the_date( 'Y-m-d', get_queried_object_id() );
 ?>
@@ -33,7 +35,7 @@ $ik2_date     = get_the_date( 'Y-m-d', get_queried_object_id() );
 	<div class="wp-block-group ik-article__meta">
 		<div class="wp-block-group ik-article__meta-line">
 			<time datetime="<?php echo esc_attr( (string) get_the_date( 'c', get_queried_object_id() ) ); ?>"><?php echo esc_html( (string) $ik2_date ); ?></time>
-			<span><?php echo $ik2_has_tool ? esc_html__( 'tool', 'ik2' ) : esc_html__( 'write-up', 'ik2' ); ?></span>
+			<span><?php echo esc_html( $ik2_kind ); ?></span>
 		</div>
 		<?php if ( $ik2_modified > $ik2_date ) : ?>
 			<p><?php esc_html_e( 'updated', 'ik2' ); ?> <time datetime="<?php echo esc_attr( (string) get_the_modified_date( 'c', get_queried_object_id() ) ); ?>"><?php echo esc_html( (string) $ik2_modified ); ?></time></p>

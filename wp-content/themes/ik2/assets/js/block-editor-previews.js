@@ -27,6 +27,7 @@
 		'ik2/home-featured-topics',
 		'ik2/lab-archive',
 		'ik2/not-found',
+		'ik2/play-archive',
 		'ik2/projects-archive',
 		'ik2/speaking-archive',
 	];

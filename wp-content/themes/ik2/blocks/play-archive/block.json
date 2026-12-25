@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ik2/play-archive",
+	"version": "1.0.0",
+	"title": "Play Archive",
+	"category": "theme",
+	"description": "Every published game as a tile, newest first: its picture, name and one sentence.",
+	"textdomain": "ik2",
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"inserter": true,
+		"align": false
+	},
+	"attributes": {},
+	"style": [ "ik2-lab-archive-style", "file:./style.css" ],
+	"render": "file:./render.php"
+}
