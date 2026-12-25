@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Play cards</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+:root {
+  color-scheme: light;
+  --control: oklch(60.1% 0.009 114.3);
+  --chart-1: oklch(50% 0.105 160);
+  --chart-2: oklch(64% 0.13 65);
+  --chart-5: oklch(58% 0.12 345);
+  --chart-6: oklch(45% 0.11 295);
+}
+
+body {
+  margin: 0;
+}
+
+.art {
+  display: block;
+  width: 1200px;
+  height: 630px;
+  overflow: visible;
+  background: var(--wash);
+}
+
+body:has(:target) .art:not(:target) {
+  display: none;
+}
+
+.art text {
+  font-family: var(--wp--preset--font-family--sans);
+  font-weight: var(--wp--custom--font-weight--bold);
+  text-anchor: middle;
+}
+
+.art--balloon {
+  --wash: var(--wp--custom--color--category-wash--guide);
+}
+
+.ground {
+  fill: color-mix(in oklab, var(--wp--preset--color--signal) 24%, var(--wp--preset--color--signal-soft));
+}
+
+.string {
+  fill: none;
+  stroke: var(--wp--preset--color--graphite);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.paper {
+  fill: var(--wp--preset--color--surface);
+}
+
+.stripe,
+.basket {
+  fill: var(--chart-2);
+}
+
+.crease {
+  fill: none;
+  stroke: var(--wash);
+  stroke-width: 1.5;
+}
+
+.art--2048 {
+  --wash: var(--wp--custom--color--category-wash--ai);
+}
+
+.slot {
+  fill: var(--wp--preset--color--surface);
+  opacity: 0.5;
+}
+
+.value rect {
+  fill: var(--tile);
+  stroke: var(--wash);
+  stroke-width: 3;
+}
+
+.value text {
+  fill: var(--wp--preset--color--ink);
+  font-size: 28px;
+}
+
+.value--2 {
+  --tile: var(--wp--preset--color--surface);
+}
+
+.value--8 {
+  --tile: var(--wp--preset--color--signal-soft);
+}
+
+.value--32 {
+  --tile: color-mix(in oklab, var(--wp--preset--color--signal) 36%, var(--wp--preset--color--signal-soft));
+}
+
+.value--64,
+.value--128 {
+  --tile: var(--wp--preset--color--signal);
+}
+
+.value--64 text,
+.value--128 text {
+  fill: var(--wp--preset--color--paper);
+}
+
+.value--128 {
+  opacity: 0;
+}
+
+.art--nonogram {
+  --wash: var(--wp--custom--color--category-wash--web-apis);
+}
+
+.sheet {
+  fill: var(--wp--preset--color--surface);
+}
+
+.cell {
+  fill: var(--chart-6);
+}
+
+.cross,
+.rule {
+  fill: none;
+  stroke: var(--control);
+  stroke-width: 1.5;
+}
+
+.cross {
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.clue {
+  fill: var(--wp--preset--color--ink);
+  font-family: var(--wp--preset--font-family--mono);
+  font-size: 20px;
+}
+
+.art--repeat {
+  --wash: var(--wp--custom--color--category-wash--performance);
+}
+
+.pad {
+  fill: var(--wp--preset--color--surface);
+  stroke: var(--pad);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+.pad > :last-child {
+  stroke-width: 4;
+}
+
+.pad--1 {
+  --pad: var(--chart-1);
+}
+
+.pad--2 {
+  --pad: var(--chart-2);
+}
+
+.pad--3 {
+  --pad: var(--chart-5);
+}
+
+.pad--4 {
+  --pad: var(--chart-6);
+}
+
+.pad--2 rect {
+  fill: var(--pad);
+}
+
+.pad--2 path {
+  stroke: var(--wp--preset--color--surface);
+}
+</style>
+</head>
+<body>
+  <svg id="paper-balloon" class="art art--balloon" viewBox="40 0 240 240">
+    <path class="ground" d="M-80 212H400V480H-80Z" />
+    <path class="string" d="M70 212 154 172M106 212 156 172M142 212 159 172M178 212 161 172M214 212 164 172" />
+    <g class="lift">
+      <path class="string" d="M170 176q22-3 22 9" />
+      <path class="string" d="M142 154 149 166M178 154 171 166" />
+      <path class="paper" d="M160 26 118 50 96 90 112 128 142 154H178L208 128 224 90 202 50Z" />
+      <path class="stripe" d="M160 26 118 50 96 90 112 128 142 154H149L131 128 122 90 135 50Z" />
+      <path class="stripe" d="M160 26 152 50 147 90 150 128 156 154H164L170 128 173 90 168 50Z" />
+      <path class="stripe" d="M160 26 185 50 198 90 189 128 171 154H178L208 128 224 90 202 50Z" />
+      <path class="crease" d="M118 50H202M96 90H224M112 128H208" />
+      <path class="basket" d="M147 166H173L170 182H150Z" />
+    </g>
+  </svg>
+
+  <svg id="2048" class="art art--2048" viewBox="40 0 240 240">
+    <g class="slot">
+      <rect x="61" y="21" width="60" height="60" rx="8" />
+      <rect x="130" y="21" width="60" height="60" rx="8" />
+      <rect x="199" y="21" width="60" height="60" rx="8" />
+      <rect x="61" y="90" width="60" height="60" rx="8" />
+      <rect x="130" y="90" width="60" height="60" rx="8" />
+      <rect x="199" y="90" width="60" height="60" rx="8" />
+      <rect x="61" y="159" width="60" height="60" rx="8" />
+      <rect x="130" y="159" width="60" height="60" rx="8" />
+      <rect x="199" y="159" width="60" height="60" rx="8" />
+    </g>
+    <g class="value value--2">
+      <rect x="199" y="21" width="60" height="60" rx="8" />
+      <text x="229" y="61">2</text>
+    </g>
+    <g class="value value--8">
+      <rect x="61" y="159" width="60" height="60" rx="8" />
+      <text x="91" y="199">8</text>
+    </g>
+    <g class="value value--32">
+      <rect x="130" y="159" width="60" height="60" rx="8" />
+      <text x="160" y="199">32</text>
+    </g>
+    <g class="value value--64">
+      <rect x="199" y="90" width="60" height="60" rx="8" />
+      <text x="229" y="130">64</text>
+    </g>
+    <g class="value value--64 slide">
+      <rect x="145" y="90" width="60" height="60" rx="8" />
+      <text x="175" y="130">64</text>
+    </g>
+    <g class="value value--128">
+      <rect x="199" y="90" width="60" height="60" rx="8" />
+      <text x="229" y="130">128</text>
+    </g>
+  </svg>
+
+  <svg id="nonogram" class="art art--nonogram" viewBox="40 0 240 240">
+    <path class="sheet" d="M92 56H252V216H92Z" />
+    <path class="cell" d="M156 56h32v32h-32ZM124 88h96v32h-96ZM92 120h160v32H92ZM156 152h32v32h-32Z" />
+    <path class="cell cell--last" d="M156 184h32v32h-32Z" />
+    <path class="cross" d="m102 66 12 12m0-12-12 12M230 66l12 12m0-12-12 12M102 162l12 12m0-12-12 12" />
+    <path class="rule" d="M92 56H252V216H92ZM124 56V216M156 56V216M188 56V216M220 56V216M92 88H252M92 120H252M92 152H252M92 184H252" />
+    <g class="clue">
+      <text x="108" y="46">1</text>
+      <text x="140" y="46">2</text>
+      <text x="172" y="46">5</text>
+      <text x="204" y="46">2</text>
+      <text x="236" y="46">1</text>
+      <text x="74" y="79">1</text>
+      <text x="74" y="111">3</text>
+      <text x="74" y="143">5</text>
+      <text x="74" y="175">1</text>
+      <text x="74" y="207">1</text>
+    </g>
+  </svg>
+
+  <svg id="repeat-after-me" class="art art--repeat" viewBox="40 0 240 240">
+    <g class="pad pad--1">
+      <rect x="65" y="25" width="90" height="90" rx="16" />
+      <circle cx="110" cy="70" r="20" />
+    </g>
+    <g class="pad pad--2">
+      <rect x="165" y="25" width="90" height="90" rx="16" />
+      <path d="M210 49 233 89H187Z" />
+    </g>
+    <g class="pad pad--3">
+      <rect x="65" y="125" width="90" height="90" rx="16" />
+      <path d="M110 146 130 170 110 194 90 170Z" />
+    </g>
+    <g class="pad pad--4">
+      <rect x="165" y="125" width="90" height="90" rx="16" />
+      <path d="M202 149h16v13h13v16h-13v13h-16v-13h-13v-16h13Z" />
+    </g>
+  </svg>
+</body>
+</html>
