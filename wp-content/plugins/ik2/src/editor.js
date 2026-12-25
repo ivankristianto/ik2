@@ -114,12 +114,36 @@ const FRAME_PANELS = {
 			'Address of the tool on the lab host. Leave empty for a write-up with no tool. Any other host is ignored.',
 			'ik2'
 		),
+		sourceHelp: __(
+			'Link to the source code of the tool. Optional.',
+			'ik2'
+		),
+		heightHelp: __(
+			'Height of the tool when it first paints, so the text below does not jump. Empty uses the default.',
+			'ik2'
+		),
+		narrowHeightHelp: __(
+			'Height of the tool on a narrow screen, where its panes stack. Empty uses the height above.',
+			'ik2'
+		),
 	},
 	play: {
 		title: __( 'Game', 'ik2' ),
 		urlLabel: __( 'Game URL', 'ik2' ),
 		urlHelp: __(
 			'Address of the game on play.ivankristianto.com. Any other host is ignored.',
+			'ik2'
+		),
+		sourceHelp: __(
+			'Link to the source code of the game. Optional.',
+			'ik2'
+		),
+		heightHelp: __(
+			'Height of the game when it first paints, so the text below does not jump. Empty uses the default.',
+			'ik2'
+		),
+		narrowHeightHelp: __(
+			'Height of the game on a narrow screen. Empty uses the height above.',
 			'ik2'
 		),
 	},
@@ -156,7 +180,7 @@ function LabToolFields( { postType } ) {
 		} ),
 		createElement( TextControl, {
 			label: __( 'Source URL', 'ik2' ),
-			help: __( 'Link to the source code of the tool. Optional.', 'ik2' ),
+			help: panel.sourceHelp,
 			type: 'url',
 			value: meta.lab_source_url || '',
 			onChange: ( value ) =>
@@ -164,10 +188,7 @@ function LabToolFields( { postType } ) {
 		} ),
 		createElement( TextControl, {
 			label: __( 'Starting height (px)', 'ik2' ),
-			help: __(
-				'Height of the tool when it first paints, so the text below does not jump. Empty uses the default.',
-				'ik2'
-			),
+			help: panel.heightHelp,
 			type: 'number',
 			min: 0,
 			value: meta.lab_min_height || '',
@@ -179,10 +200,7 @@ function LabToolFields( { postType } ) {
 		} ),
 		createElement( TextControl, {
 			label: __( 'Starting height on phones (px)', 'ik2' ),
-			help: __(
-				'Height of the tool on a narrow screen, where its panes stack. Empty uses the height above.',
-				'ik2'
-			),
+			help: panel.narrowHeightHelp,
 			type: 'number',
 			min: 0,
 			value: meta.lab_min_height_narrow || '',
