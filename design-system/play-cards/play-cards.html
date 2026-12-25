@@ -98,18 +98,12 @@ body:has(:target) .art:not(:target) {
   --tile: color-mix(in oklab, var(--wp--preset--color--signal) 36%, var(--wp--preset--color--signal-soft));
 }
 
-.value--64,
-.value--128 {
+.value--64 {
   --tile: var(--wp--preset--color--signal);
 }
 
-.value--64 text,
-.value--128 text {
+.value--64 text {
   fill: var(--wp--preset--color--paper);
-}
-
-.value--128 {
-  opacity: 0;
 }
 
 .art--nonogram {
@@ -138,7 +132,6 @@ body:has(:target) .art:not(:target) {
 
 .clue {
   fill: var(--wp--preset--color--ink);
-  font-family: var(--wp--preset--font-family--mono);
   font-size: 20px;
 }
 
@@ -186,7 +179,7 @@ body:has(:target) .art:not(:target) {
   <svg id="paper-balloon" class="art art--balloon" viewBox="40 0 240 240">
     <path class="ground" d="M-80 212H400V480H-80Z" />
     <path class="string" d="M70 212 154 172M106 212 156 172M142 212 159 172M178 212 161 172M214 212 164 172" />
-    <g class="lift">
+    <g>
       <path class="string" d="M170 176q22-3 22 9" />
       <path class="string" d="M142 154 149 166M178 154 171 166" />
       <path class="paper" d="M160 26 118 50 96 90 112 128 142 154H178L208 128 224 90 202 50Z" />
@@ -226,20 +219,16 @@ body:has(:target) .art:not(:target) {
       <rect x="199" y="90" width="60" height="60" rx="8" />
       <text x="229" y="130">64</text>
     </g>
-    <g class="value value--64 slide">
+    <g class="value value--64">
       <rect x="145" y="90" width="60" height="60" rx="8" />
       <text x="175" y="130">64</text>
-    </g>
-    <g class="value value--128">
-      <rect x="199" y="90" width="60" height="60" rx="8" />
-      <text x="229" y="130">128</text>
     </g>
   </svg>
 
   <svg id="nonogram" class="art art--nonogram" viewBox="40 0 240 240">
     <path class="sheet" d="M92 56H252V216H92Z" />
     <path class="cell" d="M156 56h32v32h-32ZM124 88h96v32h-96ZM92 120h160v32H92ZM156 152h32v32h-32Z" />
-    <path class="cell cell--last" d="M156 184h32v32h-32Z" />
+    <path class="cell" d="M156 184h32v32h-32Z" />
     <path class="cross" d="m102 66 12 12m0-12-12 12M230 66l12 12m0-12-12 12M102 162l12 12m0-12-12 12" />
     <path class="rule" d="M92 56H252V216H92ZM124 56V216M156 56V216M188 56V216M220 56V216M92 88H252M92 120H252M92 152H252M92 184H252" />
     <g class="clue">
