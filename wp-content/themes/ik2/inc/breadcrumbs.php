@@ -1,6 +1,6 @@
 <?php
 /**
- * Single-entry trail: the section, then the post's primary category (projects and lab entries show the section alone).
+ * Single-entry trail: https://developers.google.com/search/docs/appearance/structured-data/breadcrumb
  *
  * @package IK2
  */
@@ -19,7 +19,7 @@ function bootstrap(): void {
 }
 
 /**
- * The section a single entry belongs to: Projects for projects, Lab for lab entries, Speaking for talks, Articles otherwise.
+ * The entry's section, the trail's first step: https://developers.google.com/search/docs/appearance/structured-data/breadcrumb
  *
  * @return array{text: string, url: string}
  */
@@ -35,6 +35,13 @@ function parent_crumb(): array {
 		return [
 			'text' => __( 'Lab', 'ik2' ),
 			'url'  => home_url( '/lab/' ),
+		];
+	}
+
+	if ( is_singular( 'play' ) ) {
+		return [
+			'text' => __( 'Play', 'ik2' ),
+			'url'  => home_url( '/play/' ),
 		];
 	}
 
@@ -76,7 +83,7 @@ function primary_category( int $post_id ): ?\WP_Term {
 }
 
 /**
- * Section, then primary category. Projects, lab entries and talks show the section alone.
+ * Section, then any primary category: https://developers.google.com/search/docs/appearance/structured-data/breadcrumb
  *
  * @return array<int, array{text: string, url: string}>
  */
@@ -84,7 +91,7 @@ function trail(): array {
 	$post_id = get_queried_object_id();
 	$crumbs  = [ parent_crumb() ];
 
-	if ( is_singular( [ 'project', 'lab' ] ) || has_category( 'talk', $post_id ) ) {
+	if ( is_singular( [ 'project', 'lab', 'play' ] ) || has_category( 'talk', $post_id ) ) {
 		return $crumbs;
 	}
 
@@ -107,13 +114,13 @@ function trail(): array {
 }
 
 /**
- * Put the parent section between Home and the post title. Also feeds Yoast's BreadcrumbList schema.
+ * Put the section between Home and the entry in the BreadcrumbList too: https://developers.google.com/search/docs/appearance/structured-data/breadcrumb
  *
  * @param array<int, array<string, mixed>> $links Yoast breadcrumb links.
  * @return array<int, array<string, mixed>>
  */
 function insert_parent_crumb( array $links ): array {
-	if ( ! is_singular( [ 'post', 'project', 'lab' ] ) || count( $links ) < 2 ) {
+	if ( ! is_singular( [ 'post', 'project', 'lab', 'play' ] ) || count( $links ) < 2 ) {
 		return $links;
 	}
 

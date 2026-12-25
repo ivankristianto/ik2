@@ -28,6 +28,7 @@ class Pages_Step implements Setup_Step {
 		'articles' => 'Articles',
 		'projects' => 'Projects',
 		'lab'      => 'Lab',
+		'play'     => 'Play',
 		'speaking' => 'Speaking',
 		'about'    => 'About',
 		'contact'  => 'Contact',

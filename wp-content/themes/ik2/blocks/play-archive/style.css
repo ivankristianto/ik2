@@ -1,0 +1,100 @@
+.ik-play {
+  padding-top: var(--wp--preset--spacing--4);
+}
+
+.ik-play__tiles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--wp--preset--spacing--5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ik-play-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  border: 1px solid var(--wp--preset--color--line);
+  border-radius: var(--wp--preset--border-radius--md);
+  background: var(--wp--preset--color--surface);
+  transition: border-color var(--wp--custom--transition--base), box-shadow var(--wp--custom--transition--base);
+}
+
+@supports (corner-shape: squircle) {
+
+  .ik-play-tile {
+    border-radius: var(--wp--custom--corner--radius--lg, var(--wp--preset--border-radius--lg));
+    corner-shape: var(--wp--custom--corner--shape);
+  }
+}
+
+.ik-play-tile:hover {
+  border-color: var(--wp--preset--color--rule);
+  box-shadow: var(--wp--preset--shadow--sm);
+}
+
+.ik-play-tile__picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 40 / 21;
+  object-fit: cover;
+}
+
+.ik-play-tile__text {
+  display: grid;
+  gap: var(--wp--preset--spacing--2);
+  align-content: start;
+  padding: var(--wp--preset--spacing--4) var(--wp--preset--spacing--5) var(--wp--preset--spacing--5);
+}
+
+.ik-play-tile__name {
+  margin: 0;
+  font-size: var(--wp--preset--font-size--medium);
+  line-height: var(--wp--custom--line-height--snug);
+  letter-spacing: var(--wp--custom--letter-spacing--tight);
+}
+
+.ik-play-tile__name a {
+  color: var(--wp--preset--color--ink);
+  text-decoration: none;
+  transition: color var(--wp--custom--transition--base);
+}
+
+.ik-play-tile__name a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.ik-play-tile__name a:focus-visible {
+  outline: none;
+}
+
+.ik-play-tile:has(.ik-play-tile__name a:focus-visible) {
+  outline: var(--wp--custom--focus--width) solid var(--wp--preset--color--signal);
+  outline-offset: var(--wp--custom--focus--offset);
+}
+
+.ik-play-tile:hover .ik-play-tile__name a,
+.ik-play-tile__name a:focus-visible {
+  color: var(--wp--preset--color--signal);
+}
+
+.ik-play-tile__blurb {
+  margin: 0;
+  color: var(--wp--preset--color--graphite);
+  font-size: var(--wp--preset--font-size--small);
+  line-height: var(--wp--custom--line-height--comfortable);
+  text-wrap: pretty;
+}
+
+@media (min-width: 50em) {
+
+  .ik-play__tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--wp--preset--spacing--6);
+  }
+}

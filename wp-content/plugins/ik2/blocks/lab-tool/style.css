@@ -1,4 +1,3 @@
-/* Lab tool (ik2/lab-tool): a tool from the lab host under a mono bar, in one bordered sheet. */
 .ik-lab-tool__sheet {
   overflow: clip;
   border: 1px solid var(--wp--preset--color--line);
@@ -6,7 +5,6 @@
   background: var(--wp--preset--color--surface);
 }
 
-/* squircle() from src/styles/_corner.scss, written out: block CSS has no build step. */
 @supports (corner-shape: squircle) {
 
   .ik-lab-tool__sheet {
@@ -36,7 +34,6 @@
   white-space: nowrap;
 }
 
-/* The script sets data-state; without it the bar shows no status and the note stays hidden. */
 .ik-lab-tool__status,
 .ik-lab-tool__note {
   display: none;
@@ -76,7 +73,7 @@
   border: 0;
 }
 
-/* Still laid out when failed, so a tool that was only slow can report its height and come back. */
+/* display: none would stop the page inside from reporting its height: https://drafts.csswg.org/resize-observer/#intro */
 .ik-lab-tool[data-state="failed"] .ik-lab-tool__frame {
   height: 0;
   visibility: hidden;
@@ -91,8 +88,8 @@
   font-size: var(--wp--preset--font-size--small);
 }
 
-/* Phones: the sheet runs edge to edge so the tool keeps the page gutter as its only side padding.
-   The margin sits on the inner sheet because the constrained layout owns the block's own side margins. */
+/* On the inner sheet because the constrained layout sets the block's own side margins:
+   https://developer.wordpress.org/block-editor/explanations/architecture/styles/#layout-styles */
 @media (max-width: 40em) {
 
   .ik-lab-tool__sheet {

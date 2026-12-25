@@ -32,6 +32,7 @@ services:
             # Where lab tools are framed from locally (prod uses the plugin default,
             # https://lab.ivankristianto.com). Serve a stand-in tool on this port.
             IK2_LAB_ORIGIN: http://localhost:8787
+            IK2_PLAY_ORIGIN: http://localhost:8788
             # Env var, not a wp-config define — wp-config.php is baked into
             # the wp-html volume on first boot, so a define added later would
             # never land; wp_get_environment_type() reads the env var first.

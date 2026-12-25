@@ -65,12 +65,12 @@ function ik2_normalize_path( string $url ): string {
 }
 
 /**
- * The nav path of the section the request sits under, or '' when it is not inside one.
+ * The section's nav path, '' outside one, for aria-current: https://www.w3.org/TR/wai-aria-1.2/#aria-current
  *
  * @param string $current_path Normalized request path.
  */
 function section_path( string $current_path ): string {
-	if ( is_singular( [ 'post', 'project', 'lab' ] ) ) {
+	if ( is_singular( [ 'post', 'project', 'lab', 'play' ] ) ) {
 		return ik2_normalize_path( \IK2\Theme\Breadcrumbs\parent_crumb()['url'] );
 	}
 

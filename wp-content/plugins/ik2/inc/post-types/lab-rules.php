@@ -1,6 +1,6 @@
 <?php
 /**
- * Pure helpers for lab entries: which URLs may be framed, how tall the frame may be, and what the index shows. No WordPress, unit-tested.
+ * Frame rules for lab and play, and the lab's specimen: https://developer.mozilla.org/en-US/docs/Glossary/Origin
  *
  * @package IK2\Plugin
  */
@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace IK2\Plugin\PostTypes\Lab\Rules;
 
 const DEFAULT_ORIGIN = 'https://lab.ivankristianto.com';
+const PLAY_ORIGIN    = 'https://play.ivankristianto.com';
 
 const DEFAULT_HEIGHT = 480;
 const MIN_HEIGHT     = 160;
@@ -19,12 +20,12 @@ const SPECIMEN_MAX_LINES  = 4;
 const SPECIMEN_LINE_CHARS = 64;
 
 /**
- * The origin of an http(s) URL as `scheme://host[:port]`, or '' when the URL is not one we would frame.
+ * An http(s) URL's origin, or '' for a URL we would not frame: https://developer.mozilla.org/en-US/docs/Glossary/Origin
  *
  * @param string $url Absolute URL.
  */
 function url_origin( string $url ): string {
-	// Strict on purpose: userinfo, backslashes and whitespace are how a URL shows one host and loads another.
+	// Userinfo, backslashes and whitespace can disguise the host: https://url.spec.whatwg.org/#url-rendering-simplification.
 	if ( 1 !== preg_match( '#^(https?)://([a-z0-9.-]+)(?::(\d{1,5}))?(?:/[^\s\\\\]*)?$#iD', $url, $parts ) ) {
 		return '';
 	}
@@ -37,10 +38,10 @@ function url_origin( string $url ): string {
 }
 
 /**
- * Whether a tool URL sits on the configured lab origin.
+ * Whether a tool or game URL sits on its section's origin: https://developer.mozilla.org/en-US/docs/Glossary/Origin
  *
- * @param string $url    Tool URL from the entry.
- * @param string $origin Lab origin, e.g. https://lab.ivankristianto.com.
+ * @param string $url    Tool or game URL from the entry.
+ * @param string $origin The section's origin, e.g. https://play.ivankristianto.com.
  */
 function is_lab_url( string $url, string $origin ): bool {
 	$expected = url_origin( $origin );
@@ -49,7 +50,7 @@ function is_lab_url( string $url, string $origin ): bool {
 }
 
 /**
- * A frame height in px inside the allowed range. Zero or less means "not set" and gives the default.
+ * Starting height in px, clamped so the page does not shift far: https://web.dev/articles/cls
  *
  * @param int $px Requested height.
  */
@@ -62,9 +63,9 @@ function clamp_height( int $px ): int {
 }
 
 /**
- * A tool URL as the frame's bar shows it: host and path, no scheme, query or trailing slash.
+ * The frame bar's address, host and path only: https://url.spec.whatwg.org/#url-rendering-simplification
  *
- * @param string $url Tool URL.
+ * @param string $url Tool or game URL.
  */
 function display_address( string $url ): string {
 	$address = (string) preg_replace( '#^https?://#i', '', $url );

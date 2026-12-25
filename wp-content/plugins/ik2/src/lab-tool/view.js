@@ -1,10 +1,5 @@
-/**
- * Lab tool frames: grow or shrink to the height the tool reports, and say so
- * when the tool never reports at all.
- */
 import { resizeHeight } from './rules';
 
-// A tool posts its height as soon as it paints, so this long without one means the lab host is down or blocked.
 const FAIL_AFTER_MS = 8000;
 
 const tools = document.querySelectorAll( '.ik-lab-tool[data-lab-origin]' );
@@ -15,7 +10,8 @@ function onMessage( event ) {
 		const height = resizeHeight(
 			event,
 			tool.querySelector( 'iframe' )?.contentWindow ?? null,
-			tool.dataset.labOrigin
+			tool.dataset.labOrigin,
+			tool.dataset.resizeMessage
 		);
 
 		if ( height !== null ) {
@@ -48,7 +44,7 @@ function startTimer( tool ) {
 if ( tools.length ) {
 	window.addEventListener( 'message', onMessage );
 
-	// The frame loads lazily, so the clock starts when it nears the viewport, not at page load.
+	// The clock starts near the viewport, where a lazy frame loads: https://html.spec.whatwg.org/multipage/urls-and-fetching.html#lazy-loading-attributes
 	const nearViewport = new IntersectionObserver(
 		( entries ) => {
 			for ( const entry of entries ) {
@@ -62,7 +58,9 @@ if ( tools.length ) {
 	);
 
 	for ( const tool of tools ) {
-		tool.dataset.state = 'loading';
-		nearViewport.observe( tool );
+		if ( tool.querySelector( '.ik-lab-tool__note' ) ) {
+			tool.dataset.state = 'loading';
+			nearViewport.observe( tool );
+		}
 	}
 }

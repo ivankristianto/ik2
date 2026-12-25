@@ -106,8 +106,56 @@ registerPlugin( 'ik2-project-meta-panel', {
 	render: ProjectMetaPanel,
 } );
 
-function LabToolFields() {
-	const [ meta = {}, setMeta ] = useEntityProp( 'postType', 'lab', 'meta' );
+const FRAME_PANELS = {
+	lab: {
+		title: __( 'Lab tool', 'ik2' ),
+		urlLabel: __( 'Tool URL', 'ik2' ),
+		urlHelp: __(
+			'Address of the tool on the lab host. Leave empty for a write-up with no tool. Any other host is ignored.',
+			'ik2'
+		),
+		sourceHelp: __(
+			'Link to the source code of the tool. Optional.',
+			'ik2'
+		),
+		heightHelp: __(
+			'Height of the tool when it first paints, so the text below does not jump. Empty uses the default.',
+			'ik2'
+		),
+		narrowHeightHelp: __(
+			'Height of the tool on a narrow screen, where its panes stack. Empty uses the height above.',
+			'ik2'
+		),
+	},
+	play: {
+		title: __( 'Game', 'ik2' ),
+		urlLabel: __( 'Game URL', 'ik2' ),
+		urlHelp: __(
+			'Address of the game on play.ivankristianto.com. Any other host is ignored.',
+			'ik2'
+		),
+		sourceHelp: __(
+			'Link to the source code of the game. Optional.',
+			'ik2'
+		),
+		heightHelp: __(
+			'Height of the game when it first paints, so the text below does not jump. Empty uses the default.',
+			'ik2'
+		),
+		narrowHeightHelp: __(
+			'Height of the game on a narrow screen. Empty uses the height above.',
+			'ik2'
+		),
+	},
+};
+
+function LabToolFields( { postType } ) {
+	const [ meta = {}, setMeta ] = useEntityProp(
+		'postType',
+		postType,
+		'meta'
+	);
+	const panel = FRAME_PANELS[ postType ];
 
 	function updateMetaValue( key, value ) {
 		setMeta( {
@@ -120,14 +168,11 @@ function LabToolFields() {
 		PluginDocumentSettingPanel,
 		{
 			name: 'ik2-lab-tool',
-			title: __( 'Lab tool', 'ik2' ),
+			title: panel.title,
 		},
 		createElement( TextControl, {
-			label: __( 'Tool URL', 'ik2' ),
-			help: __(
-				'Address of the tool on the lab host. Leave empty for a write-up with no tool. Any other host is ignored.',
-				'ik2'
-			),
+			label: panel.urlLabel,
+			help: panel.urlHelp,
 			type: 'url',
 			value: meta.lab_tool_url || '',
 			onChange: ( value ) =>
@@ -135,7 +180,7 @@ function LabToolFields() {
 		} ),
 		createElement( TextControl, {
 			label: __( 'Source URL', 'ik2' ),
-			help: __( 'Link to the source code of the tool. Optional.', 'ik2' ),
+			help: panel.sourceHelp,
 			type: 'url',
 			value: meta.lab_source_url || '',
 			onChange: ( value ) =>
@@ -143,10 +188,7 @@ function LabToolFields() {
 		} ),
 		createElement( TextControl, {
 			label: __( 'Starting height (px)', 'ik2' ),
-			help: __(
-				'Height of the tool when it first paints, so the text below does not jump. Empty uses the default.',
-				'ik2'
-			),
+			help: panel.heightHelp,
 			type: 'number',
 			min: 0,
 			value: meta.lab_min_height || '',
@@ -158,10 +200,7 @@ function LabToolFields() {
 		} ),
 		createElement( TextControl, {
 			label: __( 'Starting height on phones (px)', 'ik2' ),
-			help: __(
-				'Height of the tool on a narrow screen, where its panes stack. Empty uses the height above.',
-				'ik2'
-			),
+			help: panel.narrowHeightHelp,
 			type: 'number',
 			min: 0,
 			value: meta.lab_min_height_narrow || '',
@@ -171,16 +210,17 @@ function LabToolFields() {
 					Math.max( 0, parseInt( value, 10 ) || 0 )
 				),
 		} ),
-		createElement( TextareaControl, {
-			label: __( 'Specimen', 'ik2' ),
-			help: __(
-				'Real output from the tool for the lab index, up to four short lines. The first line is set large.',
-				'ik2'
-			),
-			rows: 4,
-			value: meta.lab_specimen || '',
-			onChange: ( value ) => updateMetaValue( 'lab_specimen', value ),
-		} )
+		'lab' === postType &&
+			createElement( TextareaControl, {
+				label: __( 'Specimen', 'ik2' ),
+				help: __(
+					'Real output from the tool for the lab index, up to four short lines. The first line is set large.',
+					'ik2'
+				),
+				rows: 4,
+				value: meta.lab_specimen || '',
+				onChange: ( value ) => updateMetaValue( 'lab_specimen', value ),
+			} )
 	);
 }
 
@@ -190,7 +230,9 @@ function LabToolPanel() {
 		[]
 	);
 
-	return 'lab' === postType ? createElement( LabToolFields ) : null;
+	return FRAME_PANELS[ postType ]
+		? createElement( LabToolFields, { postType } )
+		: null;
 }
 
 registerPlugin( 'ik2-lab-tool-panel', {

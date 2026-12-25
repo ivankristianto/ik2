@@ -19,6 +19,8 @@ const ARTICLES_PAGES = 3;
 // The lab-archive block lists every entry on one page, so there are no paged URLs.
 const LAB_PAGE_PATH = 'lab';
 
+const PLAY_PAGE_PATH = 'play';
+
 /**
  * Register hooks owned by this module.
  */
@@ -27,24 +29,26 @@ function bootstrap(): void {
 }
 
 /**
- * Append the listing pages that show the changed post: /articles/ for posts, /lab/ for lab entries.
+ * Add the changed post's index: https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-single-file/
  *
  * @param mixed $urls    URLs the plugin is about to purge.
  * @param mixed $post_id Post that changed.
- * @return mixed
  */
-function add_listing_urls( $urls, $post_id ) {
+function add_listing_urls( mixed $urls, mixed $post_id ): mixed {
 	if ( ! is_array( $urls ) ) {
 		return $urls;
 	}
 
-	// The plugin only knows home, page_for_posts and post type archives; both indexes are plain pages with their own query.
+	// The plugin's own list, https://github.com/cloudflare/Cloudflare-WordPress/blob/master/src/WordPress/Hooks.php, has no index pages.
 	switch ( get_post_type( (int) $post_id ) ) {
 		case 'post':
 			$extra = listing_urls();
 			break;
 		case 'lab':
 			$extra = page_urls( LAB_PAGE_PATH, 1 );
+			break;
+		case 'play':
+			$extra = page_urls( PLAY_PAGE_PATH, 1 );
 			break;
 		default:
 			return $urls;
@@ -70,7 +74,7 @@ function listing_urls(): array {
 }
 
 /**
- * URL of a page and its paged URLs, or none when the page is missing.
+ * A page's URL and its paged URLs, none when it is missing: https://developer.wordpress.org/reference/functions/get_page_by_path/
  *
  * @param string $path  Page path, as get_page_by_path() takes it.
  * @param int    $pages Highest page number to include.
