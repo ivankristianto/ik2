@@ -1,6 +1,6 @@
 <?php
 /**
- * Lab custom post type: a page per tool or experiment. The tools themselves run on a separate instance.
+ * Lab post type, and the frame it shares with play: https://developer.wordpress.org/reference/functions/register_post_type/
  *
  * @package IK2\Plugin
  */
@@ -37,7 +37,7 @@ const FRAME_ORIGINS = [
 ];
 
 /**
- * Register hooks owned by this module.
+ * Hook the lab and the shared frame: https://developer.wordpress.org/reference/functions/add_action/
  */
 function bootstrap(): void {
 	add_action( 'init', __NAMESPACE__ . '\\register' );
@@ -104,7 +104,7 @@ function register(): void {
 }
 
 /**
- * Register the entry's meta: the tool URL, a link to its source, the frame's starting heights, and the index specimen.
+ * Frame meta for lab and play entries, and the lab's specimen: https://developer.wordpress.org/reference/functions/register_post_meta/
  */
 function register_meta_fields(): void {
 	foreach ( array_keys( FRAME_ORIGINS ) as $post_type ) {
@@ -154,14 +154,14 @@ function register_meta_fields(): void {
 }
 
 /**
- * Register the resize listener; the lab-tool block enqueues it only when it prints a frame.
+ * Resize listener for lab and play frames, enqueued by the block: https://developer.wordpress.org/reference/functions/wp_register_script/
  */
 function register_view_script(): void {
 	register_built_script( VIEW_HANDLE, 'lab-tool', [ 'strategy' => 'defer' ] );
 }
 
 /**
- * Auth callback for lab meta fields.
+ * Auth callback for lab and play meta: https://developer.wordpress.org/reference/functions/register_post_meta/
  */
 function can_edit_posts(): bool {
 	return current_user_can( 'edit_posts' );
@@ -185,9 +185,9 @@ function frame_origin( string $post_type ): string {
 }
 
 /**
- * What the entry page needs to show a tool. `url` is empty when unset or not on the lab origin.
+ * An entry's frame; `url` is empty off the section's own origin: https://developer.mozilla.org/en-US/docs/Glossary/Origin
  *
- * @param int $lab_id Lab entry id.
+ * @param int $lab_id Lab entry or game id.
  * @return array{url:string, source:string, min_height:int, narrow_height:int}
  */
 function get_tool_data( int $lab_id ): array {
@@ -199,7 +199,6 @@ function get_tool_data( int $lab_id ): array {
 		'url'           => Rules\is_lab_url( $url, frame_origin( (string) get_post_type( $lab_id ) ) ) ? $url : '',
 		'source'        => (string) get_post_meta( $lab_id, SOURCE_URL_META, true ),
 		'min_height'    => $height,
-		// A tool that stacks its panes on a phone is taller there; unset falls back to the desktop height.
 		'narrow_height' => $narrow > 0 ? Rules\clamp_height( $narrow ) : $height,
 	];
 }

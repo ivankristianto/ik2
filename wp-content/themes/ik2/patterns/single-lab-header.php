@@ -1,10 +1,10 @@
 <?php
 /**
- * Title: Single lab entry, header
+ * Title: Single lab entry or game, header
  * Slug: ik2/single-lab-header
  * Categories: ik2-page
  * Inserter: no
- * Description: Lab entry title, the excerpt as the lead, then the date and kind. A write-up with no tool also gets its source link here; a tool carries that link on its frame. Depends on the current entry, so it is hidden from the manual inserter.
+ * Description: Title of a lab entry or game, the excerpt as the lead, then the date and kind. An entry with no frame also gets its source link here; a frame carries that link on its bar. Depends on the current entry, so it is hidden from the manual inserter.
  *
  * @package IK2
  */
@@ -14,14 +14,13 @@ use IK2\Plugin\PostTypes\Lab;
 $ik2_tool     = function_exists( 'IK2\\Plugin\\PostTypes\\Lab\\get_tool_data' ) ? Lab\get_tool_data( get_queried_object_id() ) : null;
 $ik2_excerpt  = has_excerpt( get_queried_object_id() ) ? get_the_excerpt( get_queried_object_id() ) : '';
 $ik2_has_tool = null !== $ik2_tool && '' !== $ik2_tool['url'];
-// The tool's frame carries the source link, so the record is for write-ups only.
 $ik2_source   = null !== $ik2_tool && ! $ik2_has_tool ? $ik2_tool['source'] : '';
 $ik2_kind     = $ik2_has_tool ? __( 'tool', 'ik2' ) : __( 'write-up', 'ik2' );
 $ik2_kind     = is_singular( 'play' ) ? __( 'game', 'ik2' ) : $ik2_kind;
 $ik2_modified = get_the_modified_date( 'Y-m-d', get_queried_object_id() );
 $ik2_date     = get_the_date( 'Y-m-d', get_queried_object_id() );
 ?>
-<!-- wp:group {"tagName":"header","className":"ik-article__head ik-project-head","layout":{"type":"default"},"metadata":{"name":"Lab entry header"}} -->
+<!-- wp:group {"tagName":"header","className":"ik-article__head ik-project-head","layout":{"type":"default"},"metadata":{"name":"Entry header"}} -->
 <header class="wp-block-group ik-article__head ik-project-head">
 	<!-- wp:post-title {"level":1,"className":"ik-article__title"} /-->
 <?php if ( '' !== $ik2_excerpt ) : ?>
@@ -44,7 +43,7 @@ $ik2_date     = get_the_date( 'Y-m-d', get_queried_object_id() );
 	<!-- /wp:html -->
 <?php if ( '' !== $ik2_source ) : ?>
 	<?php
-	// Drop the scheme, and allow breaks after each slash so a long repo path wraps between segments.
+	// A long repo path wraps after each slash: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/wbr.
 	$ik2_parts     = explode( '/', untrailingslashit( (string) preg_replace( '#^https?://(www\.)?#', '', $ik2_source ) ) );
 	$ik2_link_text = implode( '/<wbr>', array_map( 'esc_html', $ik2_parts ) );
 	?>

@@ -1,28 +1,6 @@
 <?php
 /**
- * Front-end asset enqueues.
- *
- * The theme's CSS is split for delivery:
- *
- *  - `build/critical.css` is inlined into <head> on every page — the site
- *    chrome (reset, type, layout, header navigation, footer) that first paint
- *    always needs. Inlining removes a render-blocking request from the
- *    critical path, which is the dominant LCP cost on the home page.
- *  - Block styles ship with their blocks (`block.json` `style`) and load only
- *    when the block is on the page. Render-blocking WordPress *core* block
- *    sheets get the same critical-path treatment as the theme's own CSS: the
- *    header `wp-block-navigation` sheet is inlined everywhere, and the
- *    `wp-block-image` sheet is inlined on the front page (see
- *    optimise_core_block_style_delivery()).
- *  - Per-template section styles (`build/section-*.css`) are enqueued only on
- *    the templates that use them (see section_slugs_for_request()), and
- *    inlined on the front page, single posts, project pages and article archives.
- *  - The command palette (JS and CSS) is not enqueued at all: `build/index.js`
- *    is a tiny loader that `import()`s the palette chunk, stylesheet included,
- *    on first use.
- *  - The image lightbox follows the same pattern on single posts and project pages only:
- *    `build/lightbox-loader.js` marks enlargeable images and `import()`s the
- *    lightbox chunk when one is opened.
+ * Front-end assets, with critical CSS inlined: https://web.dev/articles/extract-critical-css
  *
  * @package IK2
  */
@@ -129,11 +107,7 @@ function enqueue_frontend_styles(): void {
 	// styles position (after core block styles) and keeps the cascade intact.
 	$inline = read_build_css( $build_dir . '/critical.css' );
 
-	// The front page, single posts, project pages and the article archives (where
-	// search visitors land, usually on a cold cache) inline their section styles
-	// alongside the critical CSS. That leaves them with no render-blocking theme
-	// stylesheet at all, so first paint doesn't wait on a VeryHigh-priority CSS
-	// request. Other templates keep their section styles as cacheable external files.
+	// No render-blocking section CSS where visitors land first: https://web.dev/articles/extract-critical-css.
 	$section_slugs   = section_slugs_for_request();
 	$inline_sections = is_front_page() || is_singular( ARTICLE_POST_TYPES ) || $section_slugs === [ 'articles' ];
 
@@ -351,10 +325,7 @@ function prioritize_hero_portrait( string $image ): string {
 }
 
 /**
- * Lazy-load images inside single-post content and drop their fetch priority.
- *
- * Article pages paint a paragraph as their largest element, so core's eager
- * first images only compete with it. The featured image keeps core's handling.
+ * Lazy-load images in entry content, whose largest element is text: https://web.dev/articles/lcp
  *
  * @param array<string, string>|false $loading_attrs Loading optimization attributes.
  * @param string                      $tag_name      HTML tag name.
@@ -374,7 +345,7 @@ function defer_article_content_images( $loading_attrs, string $tag_name, array $
 }
 
 /**
- * Cap `sizes` on single posts at the 960px article column for images wider than it.
+ * Cap `sizes` at the 960px entry column: https://developer.wordpress.org/reference/hooks/wp_calculate_image_sizes/
  *
  * @param string|false      $sizes Value core computed for the `sizes` attribute.
  * @param array<int>|string $size  Requested size: a [width, height] pair or a size name.
@@ -389,7 +360,7 @@ function cap_article_image_sizes( $sizes, $size ) {
 }
 
 /**
- * Size the single-post featured image for its 1200px wide alignment.
+ * Size an entry's featured image for its 1200px width: https://developer.wordpress.org/reference/hooks/wp_get_attachment_image_attributes/
  *
  * @param array<string, string> $attr       Attributes for the image markup.
  * @param \WP_Post              $attachment Image attachment post.
@@ -415,10 +386,7 @@ function article_featured_image_sizes(): string {
 }
 
 /**
- * Preload the single-post featured image, the article's LCP element.
- *
- * The `<img>` sits after ~100KB of inlined CSS, so the preload scanner finds it
- * late on slow connections. Mirrors the `large` size single.html renders.
+ * Preload the featured image, except on games, which do not show it: https://web.dev/articles/preload-responsive-images
  */
 function preload_article_featured_image(): void {
 	if ( ! is_singular( ARTICLE_POST_TYPES ) || is_singular( 'play' ) || ! has_post_thumbnail() ) {

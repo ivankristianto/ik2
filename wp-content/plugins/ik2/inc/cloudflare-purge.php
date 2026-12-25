@@ -74,7 +74,7 @@ function listing_urls(): array {
 }
 
 /**
- * URL of a page and its paged URLs, or none when the page is missing.
+ * A page's URL and its paged URLs, none when it is missing: https://developer.wordpress.org/reference/functions/get_page_by_path/
  *
  * @param string $path  Page path, as get_page_by_path() takes it.
  * @param int    $pages Highest page number to include.

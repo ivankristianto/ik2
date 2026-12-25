@@ -1,14 +1,9 @@
 <?php
 /**
- * Server render for ik2/lab-tool: the current lab entry's tool in a sandboxed, cross-origin iframe.
- *
- * The tool renders untrusted input, so it stays on the lab origin and gets no top navigation.
- * Links inside it open new tabs (allow-popups), which must not inherit the sandbox.
+ * Sandboxed frame on its section's own origin: https://html.spec.whatwg.org/multipage/iframe-embed-object.html#attr-iframe-sandbox
  *
  * @package IK2\Plugin
- * @var array<string,mixed> $attributes
- * @var string              $content
- * @var WP_Block            $block
+ * @var WP_Block $block
  */
 
 declare(strict_types=1);

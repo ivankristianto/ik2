@@ -1,10 +1,10 @@
 <?php
 /**
- * Title: Single lab entry, more from the lab
+ * Title: Single lab entry or game, more like it
  * Slug: ik2/single-lab-more
  * Categories: ik2-page
  * Inserter: no
- * Description: The other published lab entries, newest first, so an entry never ends in a dead end. Prints nothing when this is the only one. Depends on the current entry, so it is hidden from the manual inserter.
+ * Description: The other published lab entries, or the other games on a game page, newest first, so an entry never ends in a dead end. Prints nothing when this is the only one. Depends on the current entry, so it is hidden from the manual inserter.
  *
  * @package IK2
  */
@@ -34,7 +34,7 @@ if ( empty( $ik2_others ) ) {
 	return;
 }
 ?>
-<!-- wp:group {"tagName":"section","className":"ik-project-writing","layout":{"type":"default"},"metadata":{"name":"More from the lab"}} -->
+<!-- wp:group {"tagName":"section","className":"ik-project-writing","layout":{"type":"default"},"metadata":{"name":"More entries"}} -->
 <section class="wp-block-group ik-project-writing">
 	<!-- wp:group {"className":"ik-related__head","layout":{"type":"default"}} -->
 	<div class="wp-block-group ik-related__head">

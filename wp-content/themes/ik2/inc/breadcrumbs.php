@@ -114,7 +114,7 @@ function trail(): array {
 }
 
 /**
- * Put the parent section between Home and the post title. Also feeds Yoast's BreadcrumbList schema.
+ * Put the section between Home and the entry in the BreadcrumbList too: https://developers.google.com/search/docs/appearance/structured-data/breadcrumb
  *
  * @param array<int, array<string, mixed>> $links Yoast breadcrumb links.
  * @return array<int, array<string, mixed>>

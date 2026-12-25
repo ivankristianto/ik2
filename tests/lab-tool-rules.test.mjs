@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import {
@@ -125,4 +126,25 @@ test( 'a lab frame ignores the play message', () => {
 		),
 		null
 	);
+} );
+
+test( 'the script and lab-rules.php clamp to the same range', () => {
+	const php = readFileSync(
+		new URL(
+			'../wp-content/plugins/ik2/inc/post-types/lab-rules.php',
+			import.meta.url
+		),
+		'utf8'
+	);
+	const limit = ( name ) =>
+		Number( php.match( new RegExp( `const ${ name }\\s*= (\\d+);` ) )[ 1 ] );
+	const at = ( height ) =>
+		resizeHeight(
+			message( { data: { type: 'ik2-lab:resize', height } } ),
+			frame,
+			LAB
+		);
+
+	assert.equal( at( 1 ), limit( 'MIN_HEIGHT' ) );
+	assert.equal( at( 1e6 ), limit( 'MAX_HEIGHT' ) );
 } );
