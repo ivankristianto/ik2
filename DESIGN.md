@@ -380,6 +380,14 @@ Each project has a page at `/projects/<slug>/` (see `docs/adr/0004-project-pages
 - **After the write-up:** "Related notes" (posts tagged with the entry), then "More from the lab" (the other entries), both as dated rows under the 2px Ink rule.
 - **Inside the frame:** tools follow `docs/lab-tool-guidelines.md`. That is where boxed fields, buttons, tables and status marks for tools are defined.
 
+### Play
+
+`/play` lists the games at play.ivankristianto.com. Each has a page at `/play/<slug>/` built from the lab entry's parts (see `docs/adr/0006-play-reuses-the-lab-frame.md`).
+
+- **Tile:** a Surface box with a 1px Line border holding the game's picture, its name at `medium` and one Graphite sentence. No date, no kind. Two columns from 800px, one below. The whole tile opens the entry; hover turns the name Bookcloth, the border Rule, and adds the sm shadow.
+- **Picture:** the entry's featured image at 1200 by 630, one flat drawing centred on a category wash. It is also the social card. Sources are in `design-system/play-cards/`: open `play-cards.html#<slug>` in a 1200 by 630 window and save a screenshot.
+- **Game sheet:** the lab's tool sheet without the `loading` label or the failure sentence. After the write-up comes "More games".
+
 ### Inputs / Fields
 
 The site itself has no boxed form fields (lab tools do, see Lab above). The two inputs sit flush inside a row:
