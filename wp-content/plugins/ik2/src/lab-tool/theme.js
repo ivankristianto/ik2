@@ -2,19 +2,27 @@ export function shownTheme( pinned, systemIsDark ) {
 	return pinned || ( systemIsDark ? 'dark' : 'light' );
 }
 
-export function sendTheme( frame, trustedOrigin, messageType, theme ) {
-	// Null once the frame has left about:blank for another origin: https://html.spec.whatwg.org/multipage/iframe-embed-object.html#dom-iframe-contentdocument
-	if ( frame.contentDocument !== null ) {
-		return;
+function isOnAnotherOrigin( frameWindow ) {
+	try {
+		// Throws unless the frame is still on our own about:blank: https://html.spec.whatwg.org/multipage/nav-history-apis.html#dom-location-href
+		return ! frameWindow.location.href;
+	} catch {
+		return true;
 	}
-
-	frame.contentWindow?.postMessage(
-		{ type: messageType, theme },
-		trustedOrigin
-	);
 }
 
-export function followTheme( tools, { root, systemDark, MutationObserver } ) {
+export function sendTheme( frame, trustedOrigin, messageType, theme ) {
+	const frameWindow = frame.contentWindow;
+
+	if ( frameWindow && isOnAnotherOrigin( frameWindow ) ) {
+		frameWindow.postMessage( { type: messageType, theme }, trustedOrigin );
+	}
+}
+
+export function followTheme(
+	tools,
+	{ root, systemDark, page, MutationObserver }
+) {
 	const framed = [ ...tools ]
 		.filter( ( tool ) => tool.dataset.themeMessage )
 		.map( ( tool ) => ( { tool, frame: tool.querySelector( 'iframe' ) } ) )
@@ -42,5 +50,10 @@ export function followTheme( tools, { root, systemDark, MutationObserver } ) {
 		attributeFilter: [ 'data-theme' ],
 	} );
 	systemDark.addEventListener( 'change', sendAll );
+	page.addEventListener( 'pageshow', ( event ) => {
+		if ( event.persisted ) {
+			sendAll();
+		}
+	} );
 	sendAll();
 }

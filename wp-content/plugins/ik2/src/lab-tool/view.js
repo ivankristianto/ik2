@@ -47,6 +47,7 @@ if ( tools.length ) {
 	followTheme( tools, {
 		root: document.documentElement,
 		systemDark: window.matchMedia( '(prefers-color-scheme: dark)' ),
+		page: window,
 		MutationObserver: window.MutationObserver,
 	} );
 

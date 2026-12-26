@@ -14,7 +14,7 @@ const listeners = () => {
 	const added = {};
 	return {
 		addEventListener: ( type, listener ) => ( added[ type ] = listener ),
-		fire: ( type ) => added[ type ]?.(),
+		fire: ( type, event ) => added[ type ]?.( event ),
 	};
 };
 
@@ -30,6 +30,7 @@ function setUp( { pinned, systemIsDark = false, tools } ) {
 			observers.push( { target, options, callback: this.callback } );
 		}
 	}
+	const pageEvents = listeners();
 	const page = {
 		observers,
 		pin( theme ) {
@@ -40,21 +41,37 @@ function setUp( { pinned, systemIsDark = false, tools } ) {
 			}
 			observers.forEach( ( { callback } ) => callback() );
 		},
+		show: ( persisted ) => pageEvents.fire( 'pageshow', { persisted } ),
 		setSystemDark( matches ) {
 			systemDark.matches = matches;
 			systemDark.fire( 'change' );
 		},
 	};
 
-	followTheme( tools, { root, systemDark, MutationObserver } );
+	followTheme( tools, {
+		root,
+		systemDark,
+		page: pageEvents,
+		MutationObserver,
+	} );
 	return page;
 }
 
 function makeTool( dataset, { loaded = false } = {} ) {
 	const sent = [];
 	const frame = {
-		contentDocument: loaded ? null : {},
+		get contentDocument() {
+			throw new Error( 'WebKit logs an error for this read' );
+		},
 		contentWindow: {
+			location: {
+				get href() {
+					if ( loaded ) {
+						throw new Error( 'SecurityError' );
+					}
+					return 'about:blank';
+				},
+			},
 			postMessage: ( data, targetOrigin ) =>
 				sent.push( { data, targetOrigin } ),
 		},
@@ -65,7 +82,7 @@ function makeTool( dataset, { loaded = false } = {} ) {
 		sent,
 		querySelector: () => frame,
 		load() {
-			frame.contentDocument = null;
+			loaded = true;
 			frame.fire( 'load' );
 		},
 	};
@@ -140,12 +157,22 @@ test( 'a switch before the frame loads waits for the load', () => {
 	assert.deepEqual( tool.sent, [ message( 'dark' ) ] );
 } );
 
+test( 'a page restored from the back/forward cache sends the theme again', () => {
+	const tool = game( { loaded: true } );
+	const page = setUp( { tools: [ tool ] } );
+	page.show( false );
+	assert.equal( tool.sent.length, 1 );
+	page.show( true );
+	assert.deepEqual( tool.sent, [ message( 'light' ), message( 'light' ) ] );
+} );
+
 test( 'a lab frame gets nothing', () => {
 	const lab = makeTool( { labOrigin: LAB }, { loaded: true } );
 	const page = setUp( { pinned: 'dark', tools: [ lab ] } );
 	lab.load();
 	page.pin( 'light' );
 	page.setSystemDark( true );
+	page.show( true );
 	assert.deepEqual( lab.sent, [] );
 	assert.equal( page.observers.length, 0 );
 } );
