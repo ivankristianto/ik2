@@ -20,6 +20,6 @@ The resize message is `ik2-play:resize` for games and still `ik2-lab:resize` for
 
 The page also tells a game which theme to show: `{ type: 'ik2-play:theme', theme: 'light' | 'dark' }`, sent to the play origin when the frame loads and whenever the page's theme changes. A game can't work this out itself, because the header switch pins a theme on the page only. The block sets `data-theme-message` on game frames only, so a lab frame gets no message.
 
-A game's featured image is its tile on `/play/` and its social card, so it has to be 1200 by 630 or larger at the same ratio. The sources for the first four are in `design-system/play-cards/`. They are pictures, so they stay light in dark mode.
+A game's featured image is its tile on `/play/` and its social card, so it has to be 1200 by 630 or larger at the same ratio. The pictures live in the media library, not in this repo, and they stay light in dark mode.
 
 Posts have no checklist for games as they do for projects and lab entries. A post links to a game with a normal link. If games collect posts of their own, `entry-links.php` can add the checklist later.
