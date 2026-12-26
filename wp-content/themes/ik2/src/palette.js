@@ -14,6 +14,7 @@ const NAV_ITEMS = [
 	{ group: 'Navigate', glyph: '→', label: 'Home', href: '/' },
 	{ group: 'Navigate', glyph: '→', label: 'Articles', href: '/articles' },
 	{ group: 'Navigate', glyph: '→', label: 'Projects', href: '/projects' },
+	{ group: 'Navigate', glyph: '→', label: 'Play', href: '/play/' },
 	{ group: 'Navigate', glyph: '→', label: 'Speaking', href: '/speaking' },
 	{ group: 'Navigate', glyph: '→', label: 'About', href: '/about' },
 	{ group: 'Navigate', glyph: '→', label: 'Contact', href: '/contact' },
