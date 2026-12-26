@@ -1,6 +1,6 @@
 <?php
 /**
- * Yoast's SEO fields and social image on pages and games over REST: https://developer.wordpress.org/reference/functions/register_post_meta/
+ * Yoast's SEO fields over REST: https://developer.wordpress.org/reference/functions/register_post_meta/
  *
  * @package IK2\Plugin
  */
@@ -13,15 +13,20 @@ use IK2\Plugin\PostTypes\Play;
 
 defined( 'ABSPATH' ) || exit;
 
-const POST_TYPES = [ 'page', Play\POST_TYPE ];
-
-// Yoast exposes the first three on posts only, and the social image on nothing.
-const KEYS = [
+const SEO_KEYS = [
 	'_yoast_wpseo_focuskw',
 	'_yoast_wpseo_title',
 	'_yoast_wpseo_metadesc',
+];
+
+const SOCIAL_IMAGE_KEYS = [
 	'_yoast_wpseo_opengraph-image',
 	'_yoast_wpseo_opengraph-image-id',
+];
+
+const KEYS_BY_POST_TYPE = [
+	'page'         => [ ...SEO_KEYS, ...SOCIAL_IMAGE_KEYS ],
+	Play\POST_TYPE => SEO_KEYS,
 ];
 
 /**
@@ -39,8 +44,8 @@ function register_meta_fields(): void {
 		return;
 	}
 
-	foreach ( POST_TYPES as $post_type ) {
-		foreach ( KEYS as $key ) {
+	foreach ( KEYS_BY_POST_TYPE as $post_type => $keys ) {
+		foreach ( $keys as $key ) {
 			register_post_meta(
 				$post_type,
 				$key,
@@ -58,10 +63,10 @@ function register_meta_fields(): void {
 }
 
 /**
- * Allow the write only to users who can edit that entry: https://developer.wordpress.org/reference/hooks/auth_object_type_meta_meta_key_for_object_subtype/
+ * Needs edit_post: https://developer.wordpress.org/reference/hooks/auth_object_type_meta_meta_key_for_object_subtype/
  *
- * @param bool   $allowed   Whether the user can add the meta.
- * @param string $meta_key  Meta key.
+ * @param bool   $allowed   Unused.
+ * @param string $meta_key  Unused.
  * @param int    $object_id Entry ID.
  */
 function can_edit_entry( $allowed, $meta_key, $object_id ): bool {

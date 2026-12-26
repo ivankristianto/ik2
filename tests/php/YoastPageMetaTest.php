@@ -47,8 +47,15 @@ namespace IK2\Tests {
 			];
 		}
 
-		public function test_only_pages_and_games_are_registered(): void {
+		public function test_games_get_the_seo_fields_and_only_pages_get_the_social_image(): void {
+			$seo = [ '_yoast_wpseo_focuskw', '_yoast_wpseo_title', '_yoast_wpseo_metadesc' ];
+
 			self::assertSame( [ 'page', 'play' ], array_keys( self::$registered ) );
+			self::assertSame( $seo, array_keys( self::$registered['play'] ) );
+			self::assertSame(
+				[ ...$seo, '_yoast_wpseo_opengraph-image', '_yoast_wpseo_opengraph-image-id' ],
+				array_keys( self::$registered['page'] )
+			);
 		}
 
 		#[DataProvider( 'post_types' )]
