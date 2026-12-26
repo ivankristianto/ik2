@@ -51,9 +51,12 @@
 	}
 }
 
-// Seven links plus Search and Resume run out of room on a tablet before the
-// hamburger takes over, so the links tighten up there instead of wrapping.
-@media (min-width: 48.0625em) and (max-width: 68em) {
+@media (min-width: 48.0625em) and (max-width: 79.9375em) {
+
+	.ik-header .ik-header__nav.wp-block-navigation,
+	.ik-header .ik-header__nav .wp-block-navigation__container.wp-block-navigation {
+		gap: 0;
+	}
 
 	.ik-header__nav .wp-block-navigation-item__content.wp-block-navigation-item__content {
 		padding-inline: $space-2;
