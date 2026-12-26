@@ -386,7 +386,7 @@ Each project has a page at `/projects/<slug>/` (see `docs/adr/0004-project-pages
 
 - **Tile:** a Surface box with a 1px Line border holding the game's picture, its name at `medium` and one Graphite sentence. No date, no kind. Two columns from 800px, one below. The whole tile opens the entry; hover turns the name Bookcloth, the border Rule, and adds the sm shadow.
 - **Picture:** the entry's featured image at 1200 by 630, one flat drawing centred on a category wash. It is also the social card. Sources are in `design-system/play-cards/`: open `play-cards.html#<slug>` in a 1200 by 630 window and save a screenshot.
-- **Game sheet:** the lab's tool sheet without the `loading` label or the failure sentence. After the write-up comes "More games".
+- **Game sheet:** the lab's tool sheet without the `loading` label or the failure sentence. The game shows the page's theme and changes with the header switch. After the write-up comes "More games".
 
 ### Inputs / Fields
 
