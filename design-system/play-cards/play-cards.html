@@ -173,6 +173,92 @@ body:has(:target) .art:not(:target) {
 .pad--2 path {
   stroke: var(--wp--preset--color--surface);
 }
+
+.art--crowd {
+  --wash: var(--wp--custom--color--category-wash--note);
+  --wood: var(--chart-2);
+}
+
+.coat,
+.cap {
+  fill: var(--wp--preset--color--signal);
+}
+
+.coat--enemy,
+.hat {
+  fill: var(--wp--preset--color--red);
+}
+
+.facet {
+  fill: var(--wp--preset--color--ink);
+  opacity: 0.2;
+}
+
+.collar,
+.feather,
+.plank {
+  fill: var(--wood);
+}
+
+.plank--dark {
+  fill: color-mix(in oklab, var(--wood) 80%, var(--wp--preset--color--ink));
+}
+
+.gap {
+  fill: color-mix(in oklab, var(--wood) 60%, var(--wp--preset--color--ink));
+}
+
+.rail,
+.bow,
+.club {
+  fill: none;
+  stroke: color-mix(in oklab, var(--wood) 60%, var(--wp--preset--color--ink));
+  stroke-linecap: round;
+}
+
+.rail {
+  stroke-width: 5;
+}
+
+.bow {
+  stroke-width: 1.1;
+}
+
+.club {
+  stroke-width: 1.4;
+}
+
+.face,
+.crown {
+  fill: var(--wp--preset--color--surface);
+  stroke: var(--wp--preset--color--ink);
+  stroke-width: 0.35;
+  stroke-linejoin: round;
+}
+
+.eye,
+.foot {
+  fill: var(--wp--preset--color--ink);
+}
+
+.brow,
+.bowstring {
+  fill: none;
+  stroke: var(--wp--preset--color--ink);
+  stroke-width: 0.4;
+  stroke-linecap: round;
+}
+
+.sleeve {
+  fill: none;
+  stroke: var(--wp--preset--color--signal);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.sleeve--enemy {
+  stroke: var(--wp--preset--color--red);
+}
 </style>
 </head>
 <body>
@@ -261,6 +347,86 @@ body:has(:target) .art:not(:target) {
     <g class="pad pad--4">
       <rect x="165" y="125" width="90" height="90" rx="16" />
       <path d="M202 149h16v13h13v16h-13v13h-16v-13h-13v-16h13Z" />
+    </g>
+  </svg>
+
+  <svg id="crowd-defense" class="art art--crowd" viewBox="40 0 240 240">
+    <g transform="translate(160 142) scale(6.4)">
+      <path class="club" d="M4.4 -7.6 6 -12.6" />
+      <circle class="plank" cx="6" cy="-13" r="1.2" />
+      <path class="coat--enemy" d="M-1.8 -8H1.8L3.6 -1H-3.6Z" />
+      <path class="facet" d="M0 -8H1.8L3.6 -1H0Z" />
+      <path class="sleeve sleeve--enemy" d="M-1.8 -7.2 -3.8 -5.6M1.8 -7.2 4.4 -7.6" />
+      <circle class="face" cy="-10.4" r="2.4" />
+      <circle class="eye" cx="-0.95" cy="-9.9" r="0.42" />
+      <circle class="eye" cx="0.95" cy="-9.9" r="0.42" />
+      <path class="brow" d="M-1.6 -11.1 -0.4 -10.5M1.6 -11.1 0.4 -10.5" />
+      <path class="hat" d="M0 -18.4 3.3 -11.4H-3.3Z" />
+      <path class="facet" d="M0 -18.4 3.3 -11.4H0Z" />
+    </g>
+    <path class="gap" d="M-80 116H400V172H-80Z" />
+    <path class="plank" d="M-47 172V116L-37 104 -27 116V172ZM-5 172V116L5 104 15 116V172ZM37 172V116L47 104 57 116V172ZM79 172V116L89 104 99 116V172ZM121 172V116L131 104 141 116V172ZM163 172V116L173 104 183 116V172ZM205 172V116L215 104 225 116V172ZM247 172V116L257 104 267 116V172ZM289 172V116L299 104 309 116V172ZM331 172V116L341 104 351 116V172ZM373 172V116L383 104 393 116V172Z" />
+    <path class="plank plank--dark" d="M-68 172V116L-58 104 -48 116V172ZM-26 172V116L-16 104 -6 116V172ZM16 172V116L26 104 36 116V172ZM58 172V116L68 104 78 116V172ZM100 172V116L110 104 120 116V172ZM142 172V116L152 104 162 116V172ZM184 172V116L194 104 204 116V172ZM226 172V116L236 104 246 116V172ZM268 172V116L278 104 288 116V172ZM310 172V116L320 104 330 116V172ZM352 172V116L362 104 372 116V172Z" />
+    <path class="rail" d="M-80 130H400M-80 156H400" />
+    <path class="ground" d="M-80 172H400V480H-80Z" />
+    <g>
+      <g transform="translate(70 226) scale(5)">
+        <path class="foot" d="M-2.7 0H-0.3L-1 -3ZM2.7 0H0.3L1 -3Z" />
+        <path class="sleeve" d="M-1.9 -7.4 -3.7 -4.6" />
+        <path class="coat" d="M-2 -8.2H2L3.5 -1.9 0 -1.3 -3.5 -1.9Z" />
+        <path class="facet" d="M0 -8.2H2L3.5 -1.9 0 -1.3Z" />
+        <path class="collar" d="M-1.4 -8.3H1.4L0 -5.9Z" />
+        <path class="bow" d="M4.2 -11Q8.6 -6.6 4.2 -2.2" />
+        <path class="bowstring" d="M4.2 -11V-2.2" />
+        <path class="sleeve" d="M1.9 -7.4 5.8 -6.6" />
+        <circle class="face" cy="-10.4" r="2.5" />
+        <circle class="eye" cx="-0.95" cy="-10.6" r="0.45" />
+        <circle class="eye" cx="0.95" cy="-10.6" r="0.45" />
+        <path class="crown" d="M-4 -13.8 -1.7 -12.9 0 -15 1.7 -12.9 4 -13.8 2.5 -11.4H-2.5Z" />
+      </g>
+      <g transform="translate(130 226) scale(5)">
+        <path class="foot" d="M-2.7 0H-0.3L-1 -3ZM2.7 0H0.3L1 -3Z" />
+        <path class="sleeve" d="M-1.9 -7.4 -3.7 -4.6" />
+        <path class="coat" d="M-2 -8.2H2L3.5 -1.9 0 -1.3 -3.5 -1.9Z" />
+        <path class="facet" d="M0 -8.2H2L3.5 -1.9 0 -1.3Z" />
+        <path class="collar" d="M-1.4 -8.3H1.4L0 -5.9Z" />
+        <path class="bow" d="M4.2 -11Q8.6 -6.6 4.2 -2.2" />
+        <path class="bowstring" d="M4.2 -11V-2.2" />
+        <path class="sleeve" d="M1.9 -7.4 5.8 -6.6" />
+        <circle class="face" cy="-10.4" r="2.5" />
+        <circle class="eye" cx="-0.95" cy="-10.6" r="0.45" />
+        <circle class="eye" cx="0.95" cy="-10.6" r="0.45" />
+        <path class="feather" d="M-1.6 -12 -3.4 -15.2 -2.6 -17 -0.8 -14.4Z" />
+        <path class="cap" d="M-2.8 -11.2 -2.1 -13.2H2.1L2.8 -11.2Z" />
+      </g>
+      <g transform="translate(190 226) scale(5)">
+        <path class="foot" d="M-2.7 0H-0.3L-1 -3ZM2.7 0H0.3L1 -3Z" />
+        <path class="sleeve" d="M-1.9 -7.4 -3.7 -4.6" />
+        <path class="coat" d="M-2 -8.2H2L3.5 -1.9 0 -1.3 -3.5 -1.9Z" />
+        <path class="facet" d="M0 -8.2H2L3.5 -1.9 0 -1.3Z" />
+        <path class="collar" d="M-1.4 -8.3H1.4L0 -5.9Z" />
+        <path class="bow" d="M4.2 -11Q8.6 -6.6 4.2 -2.2" />
+        <path class="bowstring" d="M4.2 -11V-2.2" />
+        <path class="sleeve" d="M1.9 -7.4 5.8 -6.6" />
+        <circle class="face" cy="-10.4" r="2.5" />
+        <circle class="eye" cx="-0.95" cy="-10.6" r="0.45" />
+        <circle class="eye" cx="0.95" cy="-10.6" r="0.45" />
+        <path class="cap" d="M-2.8 -11.4 -2.2 -13.2 -0.6 -14.2 1.2 -14 2.6 -12.6 2.8 -11.4 3.5 -11.1Z" />
+      </g>
+      <g transform="translate(250 226) scale(5)">
+        <path class="foot" d="M-2.7 0H-0.3L-1 -3ZM2.7 0H0.3L1 -3Z" />
+        <path class="sleeve" d="M-1.9 -7.4 -3.7 -4.6" />
+        <path class="coat" d="M-2 -8.2H2L3.5 -1.9 0 -1.3 -3.5 -1.9Z" />
+        <path class="facet" d="M0 -8.2H2L3.5 -1.9 0 -1.3Z" />
+        <path class="collar" d="M-1.4 -8.3H1.4L0 -5.9Z" />
+        <path class="bow" d="M4.2 -11Q8.6 -6.6 4.2 -2.2" />
+        <path class="bowstring" d="M4.2 -11V-2.2" />
+        <path class="sleeve" d="M1.9 -7.4 5.8 -6.6" />
+        <circle class="face" cy="-10.4" r="2.5" />
+        <circle class="eye" cx="-0.95" cy="-10.6" r="0.45" />
+        <circle class="eye" cx="0.95" cy="-10.6" r="0.45" />
+        <path class="crown" d="M-4 -13.8 -1.7 -12.9 0 -15 1.7 -12.9 4 -13.8 2.5 -11.4H-2.5Z" />
+      </g>
     </g>
   </svg>
 </body>

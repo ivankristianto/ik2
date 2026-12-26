@@ -3,12 +3,13 @@
 Usage, from the repo root (credentials come from 1Password, never from a file):
   op run --env-file=.env.op.local -- python3 -I <this> preflight
   op run --env-file=.env.op.local -- python3 -I <this> push <draft.md> --report <out.json> [--apply]
-  op run --env-file=.env.op.local -- python3 -I <this> seo <post-id> <seo.txt> --report <out.json> [--page] [--apply]
+  op run --env-file=.env.op.local -- python3 -I <this> seo <post-id> <seo.txt> --report <out.json> [--page | --play] [--apply]
   op run --env-file=.env.op.local -- python3 -I <this> feature <post-id> <assets-dir> --report <out.json> [--name <file-base>] [--page] [--apply]
 
 Without --apply all three are dry runs: they read WordPress and report what would change.
 seo only sets the three Yoast fields and feature only the featured image; both work on any status and go live on a published post.
 --page targets a page: feature then sets Yoast's social image instead of the featured image, which page templates never show.
+--play targets a game and works with seo only.
 op run masks "ivan" in stdout (it's part of the username), so links only go to the --report file.
 """
 import base64
@@ -368,7 +369,11 @@ def main(argv):
             return 0
         if len(args) >= 4 and args[0] in ("push", "seo", "feature") and "--report" in args:
             out = Path(args[args.index("--report") + 1])
-            base = "pages" if "--page" in args else "posts"
+            if "--page" in args and "--play" in args:
+                raise Fail("--page and --play can't be used together")
+            base = "pages" if "--page" in args else "play" if "--play" in args else "posts"
+            if base == "play" and args[0] != "seo":
+                raise Fail("--play works with seo only")
             if args[0] == "push":
                 report = push(Path(args[1]), "--apply" in args)
             elif args[0] == "feature":

@@ -38,6 +38,7 @@ $ik2_attrs   = [
 
 if ( $ik2_is_game ) {
 	$ik2_attrs['data-resize-message'] = 'ik2-play:resize';
+	$ik2_attrs['data-theme-message']  = 'ik2-play:theme';
 }
 
 $ik2_wrapper = get_block_wrapper_attributes( $ik2_attrs );

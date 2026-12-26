@@ -1,4 +1,5 @@
 import { resizeHeight } from './rules';
+import { followTheme } from './theme';
 
 const FAIL_AFTER_MS = 8000;
 
@@ -43,6 +44,12 @@ function startTimer( tool ) {
 
 if ( tools.length ) {
 	window.addEventListener( 'message', onMessage );
+	followTheme( tools, {
+		root: document.documentElement,
+		systemDark: window.matchMedia( '(prefers-color-scheme: dark)' ),
+		page: window,
+		MutationObserver: window.MutationObserver,
+	} );
 
 	// The clock starts near the viewport, where a lazy frame loads: https://html.spec.whatwg.org/multipage/urls-and-fetching.html#lazy-loading-attributes
 	const nearViewport = new IntersectionObserver(
