@@ -369,6 +369,8 @@ def main(argv):
             return 0
         if len(args) >= 4 and args[0] in ("push", "seo", "feature") and "--report" in args:
             out = Path(args[args.index("--report") + 1])
+            if "--page" in args and "--play" in args:
+                raise Fail("--page and --play can't be used together")
             base = "pages" if "--page" in args else "play" if "--play" in args else "posts"
             if base == "play" and args[0] != "seo":
                 raise Fail("--play works with seo only")

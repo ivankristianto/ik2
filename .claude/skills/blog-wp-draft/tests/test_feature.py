@@ -1,4 +1,5 @@
 """Run: python3 -I -m unittest discover -s .claude/skills/blog-wp-draft/tests"""
+import io
 import sys
 import tempfile
 import unittest
@@ -143,6 +144,28 @@ class PageFeature(Feature):
             report = wp_draft.feature(7, self.assets, True, base="pages")
         self.assertEqual((report["changes"], wp.page_saves), ([], 0))
         self.assertTrue(report["ok"], report["checks"])
+
+
+class Targets(unittest.TestCase):
+    def run_main(self, *args):
+        with mock.patch.object(wp_draft, "call", side_effect=AssertionError("reached WordPress")), \
+                mock.patch("sys.stderr", new_callable=io.StringIO) as err:
+            return wp_draft.main(["wp_draft.py", *args, "--report", "/dev/null"]), err.getvalue()
+
+    def test_page_and_play_together_are_refused(self):
+        for command in ("seo", "feature", "push"):
+            for flags in (("--page", "--play"), ("--play", "--page")):
+                with self.subTest(command=command, flags=flags):
+                    code, err = self.run_main(command, "7", "x", *flags)
+                    self.assertEqual(code, 2)
+                    self.assertIn("can't be used together", err)
+
+    def test_play_is_refused_outside_seo(self):
+        for command in ("feature", "push"):
+            with self.subTest(command=command):
+                code, err = self.run_main(command, "7", "x", "--play")
+                self.assertEqual(code, 2)
+                self.assertIn("seo only", err)
 
 
 if __name__ == "__main__":
