@@ -584,13 +584,8 @@
 		color: $color-graphite;
 	}
 
-	big {
-		font-size: 1.15em;
-	}
-
 	del,
-	s,
-	strike {
+	s {
 		text-decoration: line-through;
 		color: $color-graphite;
 	}
