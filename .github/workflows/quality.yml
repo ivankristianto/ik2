@@ -74,6 +74,9 @@ jobs:
             - name: Design tokens in sync with theme.json
               run: pnpm tokens:check
 
+            - name: Release script tests
+              run: node --test tests/release.test.mjs
+
     # Its own package and lockfile, outside the root pnpm workspace.
     embedder:
         name: Embedder (node --test)

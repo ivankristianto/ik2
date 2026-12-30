@@ -5,8 +5,9 @@
 #   1. Reference this file directly from the repo (compose deployment), or
 #   2. Use the two images independently as separate services.
 #
-# `latest` moves only when a release is cut (`pnpm release`). To roll back or
-# pin, set IMAGE_TAG in the Dokploy UI to a release version, e.g. `1.4.0`.
+# `latest` moves only when a release tag is pushed:
+# https://github.com/ivankristianto/ik2/blob/main/CLAUDE.md#releasing
+# To roll back or pin, set IMAGE_TAG in the Dokploy UI to a release version, e.g. `1.4.0`.
 
 name: ik2org-prod
 

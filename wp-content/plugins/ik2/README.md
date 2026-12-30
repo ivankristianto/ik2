@@ -90,9 +90,9 @@ as `CORPUS_DB_PASSWORD`. The service takes its host, database name and table
 prefix from the `WORDPRESS_DB_*` and `WORDPRESS_TABLE_PREFIX` values already
 there, and `CORPUS_DB_USER` defaults to `ik2_corpus`.
 
-**2. Release.** `pnpm release minor`. The deploy waits for the embedder image,
-starts the `embedder` service, and creates the tables on the first request.
-Check them from the Dokploy host:
+**2. Release.** Follow Releasing in the root `CLAUDE.md`. The deploy waits
+for the embedder image, starts the `embedder` service, and creates the tables
+on the first request. Check them from the Dokploy host:
 
 ```bash
 CLI=$(docker ps --format '{{.Names}}' | grep wp-cli | head -1)
