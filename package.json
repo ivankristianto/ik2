@@ -3,7 +3,7 @@
 	"version": "0.43.0",
 	"description": "ivankristianto.com — WordPress site, design system, and theme assets",
 	"private": true,
-	"packageManager": "pnpm@12.18.0+sha512.9d7882d5dc82147ecfc4e062aa34834e0ad0296710a1837a1115ae012127d36b7109e321ac1598a1dd0a65597681b1e99917e12ed0d749eae91187943363beb3",
+	"packageManager": "pnpm@12.31.0+sha512.90cdfee8c65ef9820815252693b0ca14d16bb15283fb5729d82b37dc33c46f69a0dc2539c0cca8a7f737a5a1e20a351d630611ce0809504f824daa7e36f4b9d0",
 	"engines": {
 		"node": ">=24"
 	},
@@ -24,16 +24,16 @@
 		"test:csp": "node scripts/csp-smoke.mjs"
 	},
 	"devDependencies": {
-		"@wordpress/eslint-plugin": "^28.1.0",
-		"@wordpress/interactivity": "^8.1.0",
-		"@wordpress/prettier-config": "^5.1.0",
-		"@wordpress/scripts": "^37.1.0",
-		"@wordpress/stylelint-config": "^27.1.0",
+		"@wordpress/eslint-plugin": "^30.0.1",
+		"@wordpress/interactivity": "^8.4.1",
+		"@wordpress/prettier-config": "^5.4.1",
+		"@wordpress/scripts": "^38.0.1",
+		"@wordpress/stylelint-config": "^28.0.1",
 		"postcss-scss": "^4.0.9",
 		"prismjs": "^1.30.0",
-		"sass": "^1.107.1",
-		"stylelint-scss": "^7.4.0",
-		"webpack-remove-empty-scripts": "^1.0.4"
+		"sass": "^1.109.0",
+		"stylelint-scss": "^7.6.1",
+		"webpack-remove-empty-scripts": "^1.1.1"
 	},
 	"prettier": "@wordpress/prettier-config",
 	"stylelint": {
