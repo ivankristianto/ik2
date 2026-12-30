@@ -175,7 +175,7 @@ scripts/secret-scan.sh install           # pinned binary into .tools/
 git config core.hooksPath .githooks      # opt in to the pre-push hook
 ```
 
-The `Build & push images` workflow runs in parallel. It pushes images to GHCR on push to `main` (never on PR) but only tags `latest` and deploys on a release tag, so a failing quality gate blocks the merge long before anything reaches production.
+The `Build & push images` workflow doesn't run on pushes to `main` or on PRs. `pnpm release tag` refuses to push the release tag that starts it until Quality has passed on that commit.
 
 ### Running tools on the host instead
 
@@ -214,7 +214,7 @@ They land in `wp-content/plugins/{name}/` (routed by `composer/installers`) and 
 
 ## Deployment
 
-This project deploys to [Dokploy](https://dokploy.com/) as **four Docker images**, built by GitHub Actions and deployed when a release is cut (`pnpm release`, see CLAUDE.md → Releasing):
+This project deploys to [Dokploy](https://dokploy.com/) as **four Docker images**, built by GitHub Actions and deployed when a release tag is pushed (`pnpm release` opens the version bump PR, `pnpm release tag` tags it after the merge, see CLAUDE.md → Releasing):
 
 | Image                                   | Contents                                                     | Base                                |
 | :-------------------------------------- | :----------------------------------------------------------- | :---------------------------------- |

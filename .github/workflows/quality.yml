@@ -12,12 +12,9 @@ concurrency:
     group: quality-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
     cancel-in-progress: true
 
-# The release commit only bumps package.json, and release.mjs already required
-# Quality to pass on its parent, so linting it again is wasted time.
 jobs:
     php:
         name: PHP (PHPCS + PHPStan + PHPUnit)
-        if: ${{ !startsWith(github.event.head_commit.message, 'chore(release):') }}
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v4
@@ -52,7 +49,6 @@ jobs:
 
     js:
         name: JS + CSS (ESLint + Stylelint)
-        if: ${{ !startsWith(github.event.head_commit.message, 'chore(release):') }}
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v4
@@ -78,10 +74,12 @@ jobs:
             - name: Design tokens in sync with theme.json
               run: pnpm tokens:check
 
+            - name: Release script tests
+              run: node --test tests/release.test.mjs
+
     # Its own package and lockfile, outside the root pnpm workspace.
     embedder:
         name: Embedder (node --test)
-        if: ${{ !startsWith(github.event.head_commit.message, 'chore(release):') }}
         runs-on: ubuntu-latest
         defaults:
             run:
@@ -106,7 +104,6 @@ jobs:
               working-directory: .
               run: node --test tests/corpus-eval.test.mjs
 
-    # No release-commit skip: every pushed range gets scanned. See docs/secret-scanning.md.
     secrets:
         name: Secrets (Betterleaks)
         runs-on: ubuntu-latest

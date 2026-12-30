@@ -45,7 +45,7 @@ The **CI job** scans the event's commits:
 | `push` to `main` | `before..after` | scans the full history of `after` and says so in the job summary (new branch or force push) |
 | `workflow_dispatch` | full history of `HEAD` | n/a |
 
-The job checks out with `fetch-depth: 0` and fails on a shallow checkout. It runs the self-test (`tests/secret-scan.test.mjs`) before the real scan, has `contents: read` only, and has no release-commit skip. Push runs on `main` are never cancelled by a newer push (see the `concurrency` block in `quality.yml`), so no range is dropped.
+The job checks out with `fetch-depth: 0` and fails on a shallow checkout. It runs the self-test (`tests/secret-scan.test.mjs`) before the real scan and has `contents: read` only. Push runs on `main` are never cancelled by a newer push (see the `concurrency` block in `quality.yml`), so no range is dropped.
 
 The status check is `Secrets (Betterleaks)`. It isn't required yet. Making it required is a branch protection change, done separately.
 

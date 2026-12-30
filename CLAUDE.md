@@ -137,18 +137,26 @@ First-person, working-engineer, conversational. "I use Cloudflare CDN…", not "
 
 `build.yml` does not run on pushes to `main` or on PRs. It runs only when a `v*` tag is pushed or when triggered by hand (`workflow_dispatch`, which pushes `<branch>` + `sha-*` images and does not deploy). On a tag it builds the semver images, moves `latest`, and calls the Dokploy webhook. `docker-compose.prod.yml` pulls `${IMAGE_TAG:-latest}`.
 
-Cut a release from the host (it needs your git and `gh` credentials, so not from the tools container):
+A release is two commands with a PR merge between them. Run both from the host (they need your git and `gh` credentials, so not from the tools container), on a clean `main` that matches `origin/main`. Add `--dry-run` to either one to run its guards and see what it would do.
 
-```bash
-pnpm release patch --dry-run   # check the guards and the computed version first
-pnpm release patch             # or minor / major / an explicit X.Y.Z
-```
+1. Open the version bump PR. This pushes a `release-vX-Y-Z` branch holding only the `package.json` bump, committed as `chore(release): vX.Y.Z`. Merging that PR does not release or deploy.
 
-`scripts/release.mjs` refuses to run unless you're on a clean `main` that matches `origin/main`, the tag is new, and the Quality workflow passed for `HEAD`. It then bumps `version` in `package.json`, commits `chore(release): vX.Y.Z`, tags, pushes both atomically, and creates the GitHub release with generated notes (built from the Conventional Commit subjects, so write them well). `node scripts/release.mjs <bump>` does the same without pnpm.
+   ```bash
+   pnpm release patch             # or minor / major / an explicit X.Y.Z
+   ```
+
+2. After the PR is merged and Quality has passed on `main`, tag it. This pushes only the tag, which starts the build and the production deploy, and creates the GitHub release with notes generated from the merged PR titles. The tag goes on the tip of `main`, so anything merged after the bump ships too.
+
+   ```bash
+   git pull --ff-only
+   pnpm release tag X.Y.Z
+   ```
+
+Never push a commit to `main` for a release. The guards are in `scripts/release.mjs`, and `node --test tests/release.test.mjs` covers them.
 
 Semver for a website: **patch** for fixes and dependency bumps, **minor** for new features, templates, or blocks, **major** for breaking changes to infrastructure or content structure (PHP major, URL scheme, data migrations).
 
-Only cut a release when the user asks. After the tag is pushed, watch the run with `gh run watch` and confirm the Dokploy deploy. To roll back, set `IMAGE_TAG` to the previous version in the Dokploy UI and redeploy; don't delete or move tags.
+Only open a release PR, merge it or tag it when the user asks. After the tag is pushed, watch the run with `gh run watch` and confirm the Dokploy deploy. To roll back, set `IMAGE_TAG` to the previous version in the Dokploy UI and redeploy; don't delete or move tags.
 
 ## Memory
 

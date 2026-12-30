@@ -1,8 +1,9 @@
 name: Build & push images
 
-# Builds only when a release is cut (`pnpm release` pushes a `v*` tag) or when
-# run by hand. A tag build pushes the semver images, moves `latest`, and
-# triggers the Dokploy redeploy. A manual run pushes `<branch>` + `sha-*` images
+# Builds only when `pnpm release tag` pushes a `v*` tag or when run by hand:
+# https://github.com/ivankristianto/ik2/blob/main/CLAUDE.md#releasing
+# A tag build pushes the semver images, moves `latest`, and triggers the
+# Dokploy redeploy. A manual run pushes `<branch>` + `sha-*` images
 # and does not deploy.
 on:
     push:
