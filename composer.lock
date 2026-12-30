@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "967de7bb5ac7a220bf6abc57e188c199",
+    "content-hash": "18839d826cb5780b47f7aae889829fcd",
     "packages": [
         {
             "name": "automattic/jetpack-autoloader",
-            "version": "v6.0.3",
+            "version": "v6.0.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Automattic/jetpack-autoloader.git",
-                "reference": "315cc2c3392bf5d1f54d4868384279c75a320b66"
+                "reference": "4de97b72f4cd00662676ff9c09f1db6931b8a3c3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Automattic/jetpack-autoloader/zipball/315cc2c3392bf5d1f54d4868384279c75a320b66",
-                "reference": "315cc2c3392bf5d1f54d4868384279c75a320b66",
+                "url": "https://api.github.com/repos/Automattic/jetpack-autoloader/zipball/4de97b72f4cd00662676ff9c09f1db6931b8a3c3",
+                "reference": "4de97b72f4cd00662676ff9c09f1db6931b8a3c3",
                 "shasum": ""
             },
             "require": {
@@ -25,7 +25,7 @@
                 "php": ">=7.4"
             },
             "require-dev": {
-                "automattic/phpunit-select-config": "^1.0.12",
+                "automattic/phpunit-select-config": "^1.0.13",
                 "composer/composer": "^2.2",
                 "yoast/phpunit-polyfills": "^4.0.0"
             },
@@ -65,22 +65,23 @@
                 "wordpress"
             ],
             "support": {
-                "source": "https://github.com/Automattic/jetpack-autoloader/tree/v6.0.3"
+                "source": "https://github.com/Automattic/jetpack-autoloader/tree/v6.0.5"
             },
-            "time": "2026-11-02T18:05:06+00:00"
+            "time": "2026-12-28T14:53:28+00:00",
+            "published-time": "2026-12-28T14:53:47+00:00"
         },
         {
             "name": "composer/installers",
-            "version": "v2.3.0",
+            "version": "v2.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/composer/installers.git",
-                "reference": "12fb2dfe5e16183de69e784a7b84046c43d97e8e"
+                "reference": "d4ed731e9e1a7c13de31273d536a718f3dffcb16"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/composer/installers/zipball/12fb2dfe5e16183de69e784a7b84046c43d97e8e",
-                "reference": "12fb2dfe5e16183de69e784a7b84046c43d97e8e",
+                "url": "https://api.github.com/repos/composer/installers/zipball/d4ed731e9e1a7c13de31273d536a718f3dffcb16",
+                "reference": "d4ed731e9e1a7c13de31273d536a718f3dffcb16",
                 "shasum": ""
             },
             "require": {
@@ -88,12 +89,12 @@
                 "php": "^7.2 || ^8.0"
             },
             "require-dev": {
-                "composer/composer": "^1.10.27 || ^2.7",
-                "composer/semver": "^1.7.2 || ^3.4.0",
-                "phpstan/phpstan": "^1.11",
-                "phpstan/phpstan-phpunit": "^1",
-                "symfony/phpunit-bridge": "^7.1.1",
-                "symfony/process": "^5 || ^6 || ^7"
+                "composer/composer": "^1.10.27 || ^2.7.8",
+                "composer/semver": "^1.7.2 || ^3.4.2",
+                "phpstan/phpstan": "^1.11.11",
+                "phpstan/phpstan-phpunit": "^1.4",
+                "phpunit/phpunit": "^8.5.39 || ^9.6.20",
+                "symfony/process": "^5 || ^6 || ^7.1.3"
             },
             "type": "composer-plugin",
             "extra": {
@@ -120,7 +121,6 @@
                 }
             ],
             "description": "A multi-framework Composer library installer",
-            "homepage": "https://composer.github.io/installers/",
             "keywords": [
                 "Dolibarr",
                 "Eliasis",
@@ -197,7 +197,7 @@
             ],
             "support": {
                 "issues": "https://github.com/composer/installers/issues",
-                "source": "https://github.com/composer/installers/tree/v2.3.0"
+                "source": "https://github.com/composer/installers/tree/v2.4.0"
             },
             "funding": [
                 {
@@ -207,26 +207,23 @@
                 {
                     "url": "https://github.com/composer",
                     "type": "github"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/composer/composer",
-                    "type": "tidelift"
                 }
             ],
-            "time": "2024-06-24T20:46:46+00:00"
+            "time": "2026-12-14T08:57:49+00:00",
+            "published-time": "2026-12-14T08:58:49+00:00"
         },
         {
             "name": "wordpress/mcp-adapter",
-            "version": "v0.7.1",
+            "version": "v0.7.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/WordPress/mcp-adapter.git",
-                "reference": "5bdb40b49c307e517413f77f9157272d46d52e07"
+                "reference": "c1eff3f6f039f8ec76b5a20961a1733e8f59a13f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/WordPress/mcp-adapter/zipball/5bdb40b49c307e517413f77f9157272d46d52e07",
-                "reference": "5bdb40b49c307e517413f77f9157272d46d52e07",
+                "url": "https://api.github.com/repos/WordPress/mcp-adapter/zipball/c1eff3f6f039f8ec76b5a20961a1733e8f59a13f",
+                "reference": "c1eff3f6f039f8ec76b5a20961a1733e8f59a13f",
                 "shasum": ""
             },
             "require": {
@@ -237,13 +234,12 @@
             },
             "require-dev": {
                 "automattic/vipwpcs": "^3.1",
-                "php-stubs/wordpress-stubs": "7.0.1 as 6.999.999",
-                "php-stubs/wp-cli-stubs": "^2.12",
-                "phpcompatibility/phpcompatibility-wp": "^3.0.0-alpha",
+                "php-stubs/wp-cli-stubs": "^2.12.0.1",
+                "phpcompatibility/phpcompatibility-wp": "^3.0.0-alpha3",
                 "phpstan/extension-installer": "^1.3",
-                "phpstan/php-8-stubs": "^0.4.43",
-                "phpstan/phpstan": "^2.2.16",
-                "phpstan/phpstan-deprecation-rules": "^2.0.5",
+                "phpstan/php-8-stubs": "^0.4.45",
+                "phpstan/phpstan": "^2.3.7",
+                "phpstan/phpstan-deprecation-rules": "^2.0.6",
                 "phpunit/phpunit": "^9.6",
                 "slevomat/coding-standard": "^8.0",
                 "szepeviktor/phpstan-wordpress": "^2.0",
@@ -285,7 +281,8 @@
                 "issues": "https://github.com/wordpress/mcp-adapter/issues",
                 "source": "https://github.com/wordpress/mcp-adapter"
             },
-            "time": "2026-10-16T08:58:28+00:00"
+            "time": "2026-12-16T13:10:40+00:00",
+            "published-time": "2026-12-16T13:27:12+00:00"
         },
         {
             "name": "wordpress/php-mcp-schema",
@@ -332,7 +329,8 @@
                 "php",
                 "schema"
             ],
-            "time": "2026-09-11T10:17:52+00:00"
+            "time": "2026-09-11T10:17:52+00:00",
+            "published-time": "2026-09-11T10:18:17+00:00"
         },
         {
             "name": "wpackagist-plugin/ai",
@@ -372,15 +370,15 @@
         },
         {
             "name": "wpackagist-plugin/cloudflare",
-            "version": "4.14.5",
+            "version": "4.14.6",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/cloudflare/",
-                "reference": "tags/4.14.5"
+                "reference": "tags/4.14.6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/cloudflare.4.14.5.zip"
+                "url": "https://downloads.wordpress.org/plugin/cloudflare.4.14.6.zip"
             },
             "require": {
                 "composer/installers": "^1.0 || ^2.0"
@@ -408,15 +406,15 @@
         },
         {
             "name": "wpackagist-plugin/google-site-kit",
-            "version": "1.191.0",
+            "version": "1.194.0",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/google-site-kit/",
-                "reference": "tags/1.191.0"
+                "reference": "tags/1.194.0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/google-site-kit.1.191.0.zip"
+                "url": "https://downloads.wordpress.org/plugin/google-site-kit.1.194.0.zip"
             },
             "require": {
                 "composer/installers": "^1.0 || ^2.0"
@@ -444,15 +442,15 @@
         },
         {
             "name": "wpackagist-plugin/query-monitor",
-            "version": "4.1.1",
+            "version": "4.2.0",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/query-monitor/",
-                "reference": "tags/4.1.1"
+                "reference": "tags/4.2.0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/query-monitor.4.1.1.zip"
+                "url": "https://downloads.wordpress.org/plugin/query-monitor.4.2.0.zip"
             },
             "require": {
                 "composer/installers": "^1.0 || ^2.0"
@@ -498,15 +496,15 @@
         },
         {
             "name": "wpackagist-plugin/wordpress-seo",
-            "version": "28.8",
+            "version": "29.1",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/wordpress-seo/",
-                "reference": "tags/28.8"
+                "reference": "tags/29.1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/wordpress-seo.28.8.zip"
+                "url": "https://downloads.wordpress.org/plugin/wordpress-seo.29.1.zip"
             },
             "require": {
                 "composer/installers": "^1.0 || ^2.0"
@@ -2906,5 +2904,5 @@
     "platform-overrides": {
         "php": "8.4"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
