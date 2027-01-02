@@ -61,7 +61,7 @@
 .ik-now__list a {
   flex: 1 1 min-content;
   min-inline-size: var(--wp--custom--target--size);
-  max-inline-size: max-content;
+  max-inline-size: fit-content;
   padding-block: var(--wp--preset--spacing--1);
   overflow-wrap: break-word;
   color: var(--wp--preset--color--ink);
