@@ -25,26 +25,14 @@ if ( [] === $ik2_building && null === $ik2_episode && null === $ik2_talk ) {
 	return;
 }
 
-$ik2_dates   = array_column( $ik2_building, 'pushed' );
-$ik2_dates[] = null === $ik2_episode ? 0 : $ik2_episode['date'];
-$ik2_dates[] = null === $ik2_talk ? 0 : $ik2_talk['date'];
-$ik2_newest  = (int) max( $ik2_dates );
-$ik2_is_live = IK2\Plugin\Activity\Rules\is_within_days( $ik2_newest, time(), 14 );
-
 $ik2_wrapper_attrs = get_block_wrapper_attributes( [ 'class' => 'ik-now' ] );
 ?>
 <section aria-labelledby="ik-now-label" <?php echo $ik2_wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-	<p class="ik-now__head">
-		<?php if ( $ik2_is_live ) : ?>
-			<span class="ik-now__dot" aria-hidden="true"></span>
-		<?php endif; ?>
-		<span class="ik-now__label" id="ik-now-label"><?php esc_html_e( 'lately', 'ik2' ); ?></span>
-		<time class="ik-now__date" datetime="<?php echo esc_attr( wp_date( 'Y-m-d', $ik2_newest ) ); ?>"><?php echo esc_html( wp_date( 'Y-m-d', $ik2_newest ) ); ?></time>
-	</p>
+	<h3 class="ik-now__title" id="ik-now-label"><?php esc_html_e( 'Lately', 'ik2' ); ?></h3>
 
 	<?php if ( [] !== $ik2_building ) : ?>
 		<div class="ik-now__group">
-			<p class="ik-now__group-title"><?php esc_html_e( 'building', 'ik2' ); ?></p>
+			<h4 class="ik-now__group-title"><?php esc_html_e( 'building', 'ik2' ); ?></h4>
 			<ul class="ik-now__list">
 				<?php foreach ( $ik2_building as $ik2_repo ) : ?>
 					<li>
@@ -58,7 +46,7 @@ $ik2_wrapper_attrs = get_block_wrapper_attributes( [ 'class' => 'ik-now' ] );
 
 	<?php if ( null !== $ik2_episode ) : ?>
 		<div class="ik-now__group">
-			<p class="ik-now__group-title"><?php esc_html_e( 'ngobrolin web', 'ik2' ); ?></p>
+			<h4 class="ik-now__group-title"><?php esc_html_e( 'ngobrolin web', 'ik2' ); ?></h4>
 			<ul class="ik-now__list">
 				<li>
 					<a href="<?php echo esc_url( $ik2_episode['url'] ); ?>" lang="id"><?php echo esc_html( $ik2_episode['title'] ); ?></a>
@@ -70,7 +58,7 @@ $ik2_wrapper_attrs = get_block_wrapper_attributes( [ 'class' => 'ik-now' ] );
 
 	<?php if ( null !== $ik2_talk ) : ?>
 		<div class="ik-now__group">
-			<p class="ik-now__group-title"><?php esc_html_e( 'speaking', 'ik2' ); ?></p>
+			<h4 class="ik-now__group-title"><?php esc_html_e( 'speaking', 'ik2' ); ?></h4>
 			<ul class="ik-now__list">
 				<li>
 					<a href="<?php echo esc_url( $ik2_talk['url'] ); ?>"><?php echo esc_html( $ik2_talk['title'] ); ?></a>
