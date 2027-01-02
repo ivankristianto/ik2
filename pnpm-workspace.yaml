@@ -7,3 +7,8 @@ allowBuilds:
   unrs-resolver: true
   core-js: false
   core-js-pure: false
+overrides:
+  '@wordpress/scripts>markdownlint-cli': ^0.50.1
+  'micromark-extension-math>katex': ^0.18.2
+  'svgo@3>css-select': ^7.0.0
+  'svgo@3>css-what': ^8.1.0
