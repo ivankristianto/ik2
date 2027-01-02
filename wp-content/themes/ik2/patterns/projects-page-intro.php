@@ -20,7 +20,7 @@
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph {"className":"ik-projects-archive__lede"} -->
-	<p class="ik-projects-archive__lede"><?php esc_html_e( 'The things I&rsquo;ve built outside of client work &mdash; small CLI tools, the theme that powers this site, a plugin or two, and a growing pile of experiments. Some are still maintained. Some I&rsquo;ve let go. Each one taught me something.', 'ik2' ); ?></p>
+	<p class="ik-projects-archive__lede"><?php esc_html_e( 'The things I&rsquo;ve built outside of client work &mdash; small CLI tools, the theme that powers this site, a plugin or two, and a growing pile of experiments. Each one taught me something.', 'ik2' ); ?></p>
 	<!-- /wp:paragraph -->
 </header>
 <!-- /wp:group -->
