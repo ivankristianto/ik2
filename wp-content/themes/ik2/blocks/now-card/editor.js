@@ -19,11 +19,7 @@
 		return el(
 			'section',
 			blockProps,
-			el(
-				'p',
-				{ className: 'ik-now__head' },
-				el( 'span', { className: 'ik-now__label' }, 'lately' )
-			),
+			el( 'h3', { className: 'ik-now__title' }, __( 'Lately', 'ik2' ) ),
 			el(
 				'p',
 				{ className: 'ik-now__foot' },
