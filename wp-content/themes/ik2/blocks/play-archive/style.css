@@ -91,10 +91,17 @@
   text-wrap: pretty;
 }
 
-@media (min-width: 50em) {
+@media (min-width: 40em) {
 
   .ik-play__tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 56.25em) {
+
+  .ik-play__tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--wp--preset--spacing--6);
   }
 }
