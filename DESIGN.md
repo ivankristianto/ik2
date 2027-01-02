@@ -384,7 +384,7 @@ Each project has a page at `/projects/<slug>/` (see `docs/adr/0004-project-pages
 
 `/play` lists the games at play.ivankristianto.com. Each has a page at `/play/<slug>/` built from the lab entry's parts (see `docs/adr/0006-play-reuses-the-lab-frame.md`).
 
-- **Tile:** a Surface box with a 1px Line border holding the game's picture, its name at `medium` and one Graphite sentence. No date, no kind. Two columns from 800px, one below. The whole tile opens the entry; hover turns the name Bookcloth, the border Rule, and adds the sm shadow.
+- **Tile:** a Surface box with a 1px Line border holding the game's picture, its name at `medium` and one Graphite sentence. No date, no kind. Three columns from 900px, two from 640px, one below. The whole tile opens the entry; hover turns the name Bookcloth, the border Rule, and adds the sm shadow.
 - **Picture:** the entry's featured image at 1200 by 630, one flat drawing centred on a category wash. It is also the social card. Upload it to the media library; it is not kept in this repo.
 - **Game sheet:** the lab's tool sheet without the `loading` label or the failure sentence. The game shows the page's theme and changes with the header switch. After the write-up comes "More games".
 

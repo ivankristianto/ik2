@@ -38,7 +38,7 @@ $ik2_games = defined( 'IK2\\Plugin\\PostTypes\\Play\\POST_TYPE' )
 						[
 							'class' => 'ik-play-tile__picture',
 							'alt'   => '',
-							'sizes' => '(min-width: 50em) 38rem, 100vw',
+							'sizes' => '(min-width: 80em) 26rem, (min-width: 56.25em) 33vw, (min-width: 40em) 50vw, 100vw',
 						]
 					);
 					?>
